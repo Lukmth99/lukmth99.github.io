@@ -1,4 +1,4 @@
-# Portfólio — Lucas Matheus Lopes
+# Portfólio — Lucas Lopes
 
 Site estático (HTML + CSS + JS puro), pronto para o GitHub Pages.
 
