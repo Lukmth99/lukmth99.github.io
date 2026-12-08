@@ -292,7 +292,7 @@ body.ready #name .ch {
 /* Formas com parallax */
 .hero { position: relative; overflow: hidden; }
 .shapes { position: absolute; inset: 0; pointer-events: none; }
-.shape { position: absolute; width: clamp(40px, 6vw, 80px); stroke: var(--ink); stroke-width: 4; transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.shape { position: absolute; width: clamp(40px, 6vw, 80px); height: auto; stroke: var(--ink); stroke-width: 4; transition: translate .4s cubic-bezier(.2,.8,.2,1); }
 .shape--star   { top: 30%; left: 3%;  fill: var(--pink);  animation: spin 14s linear infinite; }
 .shape--circle { top: 72%; left: 8%; fill: var(--yellow); animation: float 6s ease-in-out infinite; }
 .shape--square { top: 34%; right: 3%; fill: var(--green); animation: spin 20s linear infinite reverse; }
