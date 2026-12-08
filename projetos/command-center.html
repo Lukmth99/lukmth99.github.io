@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command Center — Painel operacional do hospital · Lucas Lopes</title>
+  <meta name="description" content="Command Center: painel operacional do Hospital UMC com prédio 3D interativo, alimentado em tempo real por Tasy, MovCC e Senior. Projeto de Lucas Lopes.">
+  <meta property="og:title" content="Command Center — Painel operacional do hospital">
+  <meta property="og:description" content="Leitos, pronto atendimento, centro cirúrgico e equipe em uma única tela, com um prédio 3D interativo.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111212'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23ffc93c'>LM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body class="case-page case-page--cc">
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo" aria-label="Início">
+      <span class="logo-box">LM</span>
+      <span class="nav__path">~/lucas-lopes/projetos/command-center</span>
+    </a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="#ideia">ideia</a>
+      <a href="#telas">telas</a>
+      <a href="#regras">regras</a>
+      <a href="#engenharia">engenharia</a>
+      <a href="../index.html#projetos" class="nav__cta">← projetos</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO DO CASE -->
+    <section class="case-hero">
+      <div class="case-hero__inner case-hero__inner--wide">
+        <div class="case-hero__text">
+          <a href="../index.html#projetos" class="back mono anim-in" style="--d:0">← todos os projetos</a>
+          <span class="tag tag--lime mono anim-in" style="--d:1">P/01 · Hospital UMC · painel operacional</span>
+          <h1 class="case-title anim-in" style="--d:2">Command<br>Center<i>.</i></h1>
+          <p class="case-lead anim-in" style="--d:3">O hospital inteiro em uma tela.</p>
+          <p class="case-desc anim-in" style="--d:4">
+            Painel operacional para a diretoria e a gestão do Hospital UMC. Junta leitos, pronto atendimento,
+            centro cirúrgico, recepção de internação e equipe em <strong>uma visão ao vivo</strong>, com um
+            prédio 3D em que cada andar mostra a situação do seu setor.
+          </p>
+          <dl class="case-meta mono anim-in" style="--d:5">
+            <div><dt>tipo</dt><dd>Painel web · modo telão</dd></div>
+            <div><dt>papel</dt><dd>Produto, dados e desenvolvimento</dd></div>
+            <div><dt>stack</dt><dd>React · TypeScript · Three.js · Node</dd></div>
+            <div><dt>fontes</dt><dd><span class="dot"></span> Tasy · MovCC · Senior</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-hero__screen anim-in" style="--d:3">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span>command-center · modo telão</span></div>
+            <img src="../img/command-center/00-telao.jpg" alt="Modo telão do Command Center: prédio 3D com a ocupação de cada andar, indicadores gerais, pronto atendimento, centro cirúrgico e alertas prioritários">
+          </div>
+          <span class="sticker sticker--lime case-sticker" data-drag>atualiza a cada 60 s</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEIA -->
+    <section id="ideia" class="section">
+      <div class="section__head">
+        <span class="tag mono">01 / a ideia</span>
+        <h2 data-split>Três sistemas,<br>uma visão.</h2>
+      </div>
+      <div class="case-cols reveal-group">
+        <article class="case-card">
+          <span class="case-card__n mono">// problema</span>
+          <h3>Dados espalhados</h3>
+          <p>Leitos e pronto atendimento ficam no Tasy, salas cirúrgicas e higienização no MovCC,
+             escalas e ponto no Senior. Para saber como o hospital estava agora, era preciso abrir
+             cada sistema e juntar as peças à mão.</p>
+        </article>
+        <article class="case-card case-card--lime">
+          <span class="case-card__n mono">// solução</span>
+          <h3>Uma central de operações</h3>
+          <p>Uma API lê as três fontes, monta uma fotografia única do hospital e o painel mostra
+             ocupação, gargalos, equipe por turno e alertas. Um prédio 3D dá a leitura em segundos:
+             cada andar ganha a cor do status do setor.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__n mono">// princípio</span>
+          <h3>Somente leitura</h3>
+          <p>O painel nunca escreve nos sistemas de origem. As consultas são só de leitura,
+             as credenciais ficam apenas no servidor e os pacientes aparecem com pseudônimos
+             não reversíveis, sem nome nem número de atendimento.</p>
+        </article>
+      </div>
+
+      <ol class="flow mono reveal-group" aria-label="Caminho dos dados">
+        <li>Tasy</li><li>MovCC</li><li>Senior</li><li>API de dados</li><li>regras puras</li><li>painel + prédio 3D</li>
+      </ol>
+    </section>
+
+    <!-- TELAS -->
+    <section id="telas" class="section section--wide">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="tag mono">02 / telas</span>
+          <h2 data-split>Por dentro<br>do painel.</h2>
+        </div>
+        <p class="note mono">← arraste para o lado · clique para ampliar</p>
+      </div>
+
+      <div class="gallery gallery--wide" tabindex="0" aria-label="Telas do Command Center">
+        <figure class="shot" style="--k:0">
+          <button class="screen" data-zoom="../img/command-center/01-visao-geral.jpg" aria-label="Ampliar visão geral"><img src="../img/command-center/01-visao-geral.jpg" alt="Visão geral com leitos operacionais, ocupação, liberação de leitos e o prédio 3D com a navegação por andares" loading="lazy"></button>
+          <figcaption><span class="mono">01</span><b>Visão geral</b>Capacidade, ocupação, liberação de leitos e o prédio 3D com o status de cada andar.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:1">
+          <button class="screen" data-zoom="../img/command-center/02-pronto-atendimento.jpg" aria-label="Ampliar pronto atendimento"><img src="../img/command-center/02-pronto-atendimento.jpg" alt="Fluxo do paciente no pronto atendimento, com etapas de espera e execução e o gargalo identificado" loading="lazy"></button>
+          <figcaption><span class="mono">02</span><b>Pronto atendimento</b>Fluxo do paciente por etapa, tempos contra a meta e o gargalo do momento, apontado automaticamente.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:2">
+          <button class="screen" data-zoom="../img/command-center/03-internacao.jpg" aria-label="Ampliar internação"><img src="../img/command-center/03-internacao.jpg" alt="Unidade de internação com pacientes, profissionais disponíveis, ocupação, estados dos leitos e evolução da ocupação" loading="lazy"></button>
+          <figcaption><span class="mono">03</span><b>Internação</b>Por setor: leitos, ocupação ao longo do dia e equipe escalada, presente e disponível.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:3">
+          <button class="screen" data-zoom="../img/command-center/00-telao.jpg" aria-label="Ampliar modo telão"><img src="../img/command-center/00-telao.jpg" alt="Modo telão com o prédio 3D, indicadores principais e alertas prioritários" loading="lazy"></button>
+          <figcaption><span class="mono">04</span><b>Modo telão</b>Uma tecla (T) e o painel vira um monitor de parede para a sala de gestão.</figcaption>
+        </figure>
+      </div>
+      <p class="fineprint mono">telas do modo demonstração · hospital e dados fictícios, gerados por simulação</p>
+    </section>
+
+    <!-- REGRAS -->
+    <section id="regras" class="section">
+      <div class="section__head">
+        <span class="tag mono">03 / regras</span>
+        <h2 data-split>Números que<br>batem.</h2>
+        <p class="note">Cada indicador tem uma definição escrita e testada. A mesma regra alimenta os cards, o prédio 3D e os alertas.</p>
+      </div>
+
+      <div class="engine">
+        <div class="terminal engine__code reveal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>domain/metricas.ts</span></div>
+          <div class="terminal__body">
+<pre><span class="c">// capacidade e ocupação</span>
+<span class="k">física</span>      = <span class="s">ocupados</span> + <span class="s">livres</span> + <span class="s">higienização</span> + <span class="s">bloqueados</span>
+<span class="k">operacional</span> = <span class="k">física</span> − <span class="s">bloqueados</span>
+<span class="k">ocupação</span>    = <span class="s">ocupados</span> ÷ <span class="k">operacional</span> × 100
+
+<span class="c">// alerta de equipe (dimensionamento)</span>
+<span class="k">mínimo</span> = ⌈ <span class="s">pacientes</span> ÷ <span class="s">pacientes por profissional</span> ⌉
+<span class="b">alerta</span> se <span class="s">disponíveis</span> &lt; <span class="k">mínimo</span></pre>
+          </div>
+        </div>
+
+        <ul class="engine__legend mono reveal-group">
+          <li><b>PA</b>cada paciente está em uma única etapa: recepção, triagem, médico, observação</li>
+          <li><b>CC</b>previsão de término pelo percentil 75 da duração das cirurgias da sala</li>
+          <li><b>RH</b>presença inferida pelas batidas de ponto e pelo horário da escala</li>
+          <li><b>UTI</b>proporção profissional por paciente definida pela enfermagem, setor a setor</li>
+          <li><b>hist</b>fotografia a cada 10 min para histórico e tendências</li>
+        </ul>
+      </div>
+
+      <ul class="principles mono reveal-group">
+        <li>somente leitura</li>
+        <li>pseudônimos</li>
+        <li>regras puras</li>
+        <li>premissas visíveis</li>
+        <li>testado</li>
+        <li>tempo real</li>
+      </ul>
+    </section>
+
+    <!-- ENGENHARIA -->
+    <section id="engenharia" class="section">
+      <div class="section__head">
+        <span class="tag mono">04 / engenharia</span>
+        <h2 data-split>Feito para<br>a operação.</h2>
+      </div>
+      <div class="eng reveal-group">
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Três fontes, um snapshot</h3><p>Adaptadores para Oracle (Tasy), PostgreSQL (MovCC) e SQL Server (Senior). A API junta tudo em um único estado do hospital a cada 60 segundos, e o navegador nunca fala com os bancos.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Prédio 3D</h3><p>React Three Fiber com andares clicáveis, vista explodida, ciclo de dia e noite, trânsito e pedestres. Os setores sem andar definido vão para um bloco anexo.</p></article>
+        <article class="eng__card"><span class="sq sq--yellow"></span><h3>Regras isoladas</h3><p>Cálculos, alertas e insights ficam em funções puras, separadas da interface e das fontes de dados, cobertas por testes com Vitest.</p></article>
+        <article class="eng__card"><span class="sq sq--pink"></span><h3>Barreiras contra escrita</h3><p>O acesso a dados recusa qualquer comando que não seja <code>SELECT</code> ou <code>WITH</code>, e a sessão no banco abre em modo somente leitura.</p></article>
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Acesso pelo AD</h3><p>Login com o usuário da rede, perfis por estabelecimento e por página, administração de acessos e registro de quem entrou.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Modo demonstração</h3><p>Uma simulação completa, sem nenhum banco, com um hospital fictício. As telas desta página vêm dela.</p></article>
+      </div>
+
+      <ul class="marquee-static mono reveal-group" aria-label="Tecnologias">
+        <li>React</li><li>TypeScript</li><li>Vite</li><li>Three.js</li><li>React Three Fiber</li><li>Node.js</li>
+        <li>Express</li><li>Oracle</li><li>PostgreSQL</li><li>SQL Server</li><li>Vitest</li>
+      </ul>
+    </section>
+
+    <!-- PRÓXIMO -->
+    <section class="section">
+      <div class="case-next reveal">
+        <div>
+          <span class="tag tag--light mono">fim do case</span>
+          <h2 data-split>Curtiu<br>o projeto?</h2>
+        </div>
+        <div class="case-next__links">
+          <a href="gestao-de-consumo.html" class="btn btn--light">próximo: Gestão de Consumo →</a>
+          <a href="../index.html#contato" class="btn btn--lime">vamos conversar →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom zoom--wide" aria-label="Tela ampliada">
+    <button class="zoom__close mono" aria-label="Fechar">fechar ✕</button>
+    <img alt="">
+  </dialog>
+
+  <footer class="footer mono">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Lucas Lopes</span>
+      <span>Uberlândia/MG — Brasil</span>
+      <a href="#top">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=6"></script>
+</body>
+</html>

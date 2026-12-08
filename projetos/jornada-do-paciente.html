@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jornada do Paciente — Pronto atendimento → Imagem · Lucas Lopes</title>
+  <meta name="description" content="Jornada do Paciente: painéis de gestão à vista que acompanham cada exame de imagem pedido no pronto atendimento, do pedido à reavaliação médica. Projeto de Lucas Lopes.">
+  <meta property="og:title" content="Jornada do Paciente — PA → Imagem">
+  <meta property="og:description" content="Do pedido do exame à reavaliação: onde cada paciente está e onde a fila travou.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111212'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23ffc93c'>LM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body class="case-page case-page--jornada">
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo" aria-label="Início">
+      <span class="logo-box">LM</span>
+      <span class="nav__path">~/lucas-lopes/projetos/jornada-do-paciente</span>
+    </a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="#ideia">ideia</a>
+      <a href="#telas">telas</a>
+      <a href="#marcos">marcos</a>
+      <a href="#engenharia">engenharia</a>
+      <a href="../index.html#projetos" class="nav__cta">← projetos</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO DO CASE -->
+    <section class="case-hero">
+      <div class="case-hero__inner case-hero__inner--wide">
+        <div class="case-hero__text">
+          <a href="../index.html#projetos" class="back mono anim-in" style="--d:0">← todos os projetos</a>
+          <span class="tag tag--lime mono anim-in" style="--d:1">P/03 · Hospital UMC · gestão à vista</span>
+          <h1 class="case-title anim-in" style="--d:2">Jornada do<br>Paciente<i>.</i></h1>
+          <p class="case-lead anim-in" style="--d:3">Do pedido do exame à reavaliação.</p>
+          <p class="case-desc anim-in" style="--d:4">
+            Painéis de parede que acompanham cada exame de imagem pedido no pronto atendimento:
+            <strong>onde cada paciente está agora</strong>, quanto tempo levou cada etapa e onde a fila travou,
+            para a equipe do PA, para a equipe da Imagem e para quem espera na sala.
+          </p>
+          <dl class="case-meta mono anim-in" style="--d:5">
+            <div><dt>tipo</dt><dd>Painéis web · 1920 × 1080</dd></div>
+            <div><dt>papel</dt><dd>Produto, dados e desenvolvimento</dd></div>
+            <div><dt>stack</dt><dd>React · TypeScript · Node</dd></div>
+            <div><dt>fontes</dt><dd><span class="dot"></span> Tasy · MovCC</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-hero__screen anim-in" style="--d:3">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span>jornada · pronto atendimento</span></div>
+            <img src="../img/jornada/02-pronto-atendimento.jpg" alt="Painel da equipe do pronto atendimento com a trilha de cada exame: solicitação, liberação, chamada, chegada, realizado, laudado e reavaliação">
+          </div>
+          <span class="sticker sticker--lime case-sticker" data-drag>9 marcos por exame</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEIA -->
+    <section id="ideia" class="section">
+      <div class="section__head">
+        <span class="tag mono">01 / a ideia</span>
+        <h2 data-split>Onde está<br>o meu exame?</h2>
+      </div>
+      <div class="case-cols reveal-group">
+        <article class="case-card">
+          <span class="case-card__n mono">// problema</span>
+          <h3>Uma fila invisível</h3>
+          <p>Entre o médico do PA pedir uma tomografia e reavaliar o paciente com o laudo, o exame passa
+             por dois estabelecimentos e vários setores. Ninguém tinha a visão inteira, e o paciente
+             esperava sem saber em que etapa estava.</p>
+        </article>
+        <article class="case-card case-card--lime">
+          <span class="case-card__n mono">// solução</span>
+          <h3>Três painéis, uma trilha</h3>
+          <p>O mesmo exame aparece para três públicos: a equipe do PA, do pedido até a alta médica; a equipe
+             da Imagem, da abertura até o exame realizado; e a sala de espera, com a etapa em linguagem simples.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__n mono">// princípio</span>
+          <h3>Privacidade no painel público</h3>
+          <p>Na sala de espera, só as iniciais e o dia e mês de nascimento, sem horários nem tempos.
+             Os dados são só lidos do Tasy, e cada painel abre apenas com a permissão liberada.</p>
+        </article>
+      </div>
+
+      <ol class="flow mono reveal-group" aria-label="Etapas do exame">
+        <li>solicitação</li><li>abertura</li><li>liberação</li><li>chamada</li><li>chegada</li><li>preparo</li><li>realizado</li><li>laudado</li><li>reavaliação</li>
+      </ol>
+    </section>
+
+    <!-- TELAS -->
+    <section id="telas" class="section section--wide">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="tag mono">02 / telas</span>
+          <h2 data-split>Os três<br>painéis.</h2>
+        </div>
+        <p class="note mono">← arraste para o lado · clique para ampliar</p>
+      </div>
+
+      <div class="gallery gallery--wide" tabindex="0" aria-label="Painéis da Jornada do Paciente">
+        <figure class="shot" style="--k:0">
+          <button class="screen" data-zoom="../img/jornada/01-sala-de-espera.jpg" aria-label="Ampliar painel da sala de espera"><img src="../img/jornada/01-sala-de-espera.jpg" alt="Painel da sala de espera com iniciais, data de nascimento abreviada, tipo de exame e situação em linguagem simples" loading="lazy"></button>
+          <figcaption><span class="mono">01</span><b>Sala de espera</b>Para o paciente: iniciais, dia e mês de nascimento e a etapa do exame, sem horários.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:1">
+          <button class="screen" data-zoom="../img/jornada/02-pronto-atendimento.jpg" aria-label="Ampliar painel do pronto atendimento"><img src="../img/jornada/02-pronto-atendimento.jpg" alt="Painel do pronto atendimento com a trilha completa de cada exame e os contadores por etapa" loading="lazy"></button>
+          <figcaption><span class="mono">02</span><b>Pronto atendimento</b>Para a equipe médica: a trilha completa até a reavaliação, com o horário de cada marco.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:2">
+          <button class="screen" data-zoom="../img/jornada/03-imagem.jpg" aria-label="Ampliar painel da Imagem"><img src="../img/jornada/03-imagem.jpg" alt="Painel da equipe da Imagem com botão para chamar o paciente, etapas de preparo e exames em execução" loading="lazy"></button>
+          <figcaption><span class="mono">03</span><b>Imagem</b>Para a equipe da Imagem: chamar o paciente, preparo, exame em execução e alertas de dados a conferir.</figcaption>
+        </figure>
+      </div>
+      <p class="fineprint mono">telas do modo demonstração · pacientes e atendimentos fictícios</p>
+    </section>
+
+    <!-- MARCOS -->
+    <section id="marcos" class="section">
+      <div class="section__head">
+        <span class="tag mono">03 / marcos</span>
+        <h2 data-split>Cada etapa,<br>uma fonte.</h2>
+        <p class="note">O trabalho mais longo foi levantar, no banco, de onde vem cada marco e como ligar o pedido do PA ao atendimento da Imagem.</p>
+      </div>
+
+      <div class="engine">
+        <div class="terminal engine__code reveal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>server/sql/jornada.sql</span></div>
+          <div class="terminal__body">
+<pre><span class="c">// de onde vem cada marco</span>
+<span class="k">solicitação</span>  ← <span class="s">liberação da prescrição no PA</span>
+<span class="k">abertura</span>     ← <span class="s">entrada do atendimento na Imagem</span>
+<span class="k">chamada</span>      ← <span class="s">1º registro de chamada no MovCC</span>
+<span class="k">realizado</span>    ← <span class="s">1º status "executado" do exame</span>
+<span class="k">laudado</span>      ← <span class="s">liberação do laudo</span>
+<span class="k">sai do painel</span> ← <span class="b">alta médica do PA</span></pre>
+          </div>
+        </div>
+
+        <ul class="engine__legend mono reveal-group">
+          <li><b>link</b>pedido e exame ligados pelo paciente e pelo procedimento, entre estabelecimentos</li>
+          <li><b>risco</b>prioridade vem da classificação de risco da triagem</li>
+          <li><b>vazio</b>sem registro no MovCC a etapa fica neutra, sem alerta falso</li>
+          <li><b>auto</b>status gravado junto com o laudo é marcado como "sem registro"</li>
+          <li><b>hoje</b>o painel mostra só os pedidos do dia</li>
+        </ul>
+      </div>
+
+      <ul class="principles mono reveal-group">
+        <li>gestão à vista</li>
+        <li>somente leitura</li>
+        <li>mínimo de dados</li>
+        <li>regras testadas</li>
+        <li>tempo real</li>
+        <li>3 públicos</li>
+      </ul>
+    </section>
+
+    <!-- ENGENHARIA -->
+    <section id="engenharia" class="section">
+      <div class="section__head">
+        <span class="tag mono">04 / engenharia</span>
+        <h2 data-split>Feito para<br>a parede.</h2>
+      </div>
+      <div class="eng reveal-group">
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Servidor mínimo</h3><p>Um servidor Node consulta o Tasy e o MovCC e guarda a resposta por 20 segundos, compartilhada entre todos os monitores, para não repetir a consulta a cada tela.</p></article>
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Mapeamento testado</h3><p>A conversão de cada linha do banco para o modelo do painel é uma função pura, testada sem banco, incluindo os casos de borda de cada marco.</p></article>
+        <article class="eng__card"><span class="sq sq--yellow"></span><h3>Chamada do paciente</h3><p>A equipe da Imagem chama o paciente pelo painel. O PA vê a chamada em segundos, com aviso sonoro e anúncio por voz.</p></article>
+        <article class="eng__card"><span class="sq sq--pink"></span><h3>Guia SP/SADT</h3><p>A guia TISS dos exames é montada e impressa pelo painel, reproduzindo as regras de emissão do Tasy sem gravar nada no banco.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Acesso controlado</h3><p>Login com o usuário da rede e vínculo com o usuário do Tasy. Cada painel e cada documento exige uma permissão, e os acessos ficam registrados.</p></article>
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Feito para monitor</h3><p>Rota única por painel em 1920 × 1080, paginação automática a cada 10 segundos, pausa e tela cheia pelo teclado, e modo demonstração com dados fictícios.</p></article>
+      </div>
+
+      <ul class="marquee-static mono reveal-group" aria-label="Tecnologias">
+        <li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li><li>Oracle</li><li>PostgreSQL</li><li>Vitest</li><li>Web Speech</li>
+      </ul>
+    </section>
+
+    <!-- PRÓXIMO -->
+    <section class="section">
+      <div class="case-next reveal">
+        <div>
+          <span class="tag tag--light mono">fim do case</span>
+          <h2 data-split>Curtiu<br>o projeto?</h2>
+        </div>
+        <div class="case-next__links">
+          <a href="gestao-de-consumo.html" class="btn btn--light">← anterior: Gestão de Consumo</a>
+          <a href="dayli.html" class="btn btn--light">próximo: Dayli →</a>
+          <a href="../index.html#contato" class="btn btn--lime">vamos conversar →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom zoom--wide" aria-label="Tela ampliada">
+    <button class="zoom__close mono" aria-label="Fechar">fechar ✕</button>
+    <img alt="">
+  </dialog>
+
+  <footer class="footer mono">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Lucas Lopes</span>
+      <span>Uberlândia/MG — Brasil</span>
+      <a href="#top">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=6"></script>
+</body>
+</html>

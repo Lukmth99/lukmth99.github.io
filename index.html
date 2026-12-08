@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -169,40 +169,45 @@
           <div class="project__text">
             <div class="project__num mono">P/01</div>
             <h3>Command Center</h3>
-            <p>Central de monitoramento com indicadores operacionais para apoiar a gestão e a tomada de decisão da diretoria.</p>
-            <ul class="project__tags mono"><li>dados</li><li>BI</li><li>indicadores</li></ul>
+            <p>Painel operacional do hospital: leitos, pronto atendimento, centro cirúrgico e equipe ao vivo, com um prédio 3D que mostra a situação de cada andar.</p>
+            <ul class="project__tags mono"><li>tasy · movcc · senior</li><li>react</li><li>three.js</li></ul>
+            <span class="project__more mono">ver projeto completo →</span>
           </div>
-          <div class="project__visual viz-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <div class="project__visual viz-browser" aria-hidden="true">
+            <div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><img src="img/command-center/00-telao.jpg" alt="" loading="lazy"></div>
             <b class="mono">01</b>
           </div>
+          <a class="project__link" href="projetos/command-center.html" aria-label="Ver o projeto Command Center"></a>
         </article>
 
         <article class="project project--dark" style="--i:1">
           <div class="project__text">
             <div class="project__num mono">P/02</div>
             <h3>UMC Gestão de Consumo</h3>
-            <p>Acompanhamento do consumo de materiais e insumos por setor, com visão de custos e desvios.</p>
-            <ul class="project__tags mono"><li>gestão</li><li>custos</li><li>analytics</li></ul>
+            <p>Plataforma de consumo de materiais, medicamentos e OPME: meta contra realizado, projeção de fechamento, desvios por setor e planos de ação.</p>
+            <ul class="project__tags mono"><li>fastapi</li><li>react</li><li>tasy</li></ul>
+            <span class="project__more mono">ver projeto completo →</span>
           </div>
-          <div class="project__visual viz-ring" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="arc" cx="50" cy="50" r="40"/></svg>
+          <div class="project__visual viz-browser" aria-hidden="true">
+            <div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><img src="img/gestao-consumo/01-visao-executiva.jpg" alt="" loading="lazy"></div>
             <b class="mono">02</b>
           </div>
+          <a class="project__link" href="projetos/gestao-de-consumo.html" aria-label="Ver o projeto UMC Gestão de Consumo"></a>
         </article>
 
         <article class="project project--yellow" style="--i:2">
           <div class="project__text">
             <div class="project__num mono">P/03</div>
             <h3>Jornada do Paciente</h3>
-            <p>Visão de ponta a ponta do percurso do paciente no hospital para identificar gargalos e tempos de espera.</p>
-            <ul class="project__tags mono"><li>assistencial</li><li>integração</li><li>dados</li></ul>
+            <p>Painéis de gestão à vista que acompanham cada exame de imagem pedido no pronto atendimento, do pedido à reavaliação médica.</p>
+            <ul class="project__tags mono"><li>assistencial</li><li>tasy · movcc</li><li>react</li></ul>
+            <span class="project__more mono">ver projeto completo →</span>
           </div>
-          <div class="project__visual viz-path" aria-hidden="true">
-            <svg viewBox="0 0 200 100"><path d="M10 80 C 50 80, 50 20, 100 20 S 150 80, 190 30"/></svg>
-            <i></i><i></i><i></i><i></i>
+          <div class="project__visual viz-browser" aria-hidden="true">
+            <div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><img src="img/jornada/02-pronto-atendimento.jpg" alt="" loading="lazy"></div>
             <b class="mono">03</b>
           </div>
+          <a class="project__link" href="projetos/jornada-do-paciente.html" aria-label="Ver o projeto Jornada do Paciente"></a>
         </article>
 
         <article class="project project--pink" style="--i:3">
@@ -233,6 +238,36 @@
             <b class="mono">05</b>
           </div>
           <a class="project__link" href="projetos/sobra.html" aria-label="Ver o projeto Sobra"></a>
+        </article>
+      </div>
+
+      <div class="minis-head reveal">
+        <h3>Também no Hospital UMC</h3>
+        <p class="mono">monitoramento e segurança assistencial</p>
+      </div>
+      <div class="minis reveal-group">
+        <article class="mini">
+          <div class="mini__visual" aria-hidden="true"><img src="img/bi-monitor/01-dashboard.jpg" alt="" loading="lazy"></div>
+          <div class="mini__body">
+            <span class="mini__num mono">BI Monitor</span>
+            <h4>Monitor do Power BI</h4>
+            <p>Acompanha as atualizações dos modelos do Power BI do hospital: o que atualizou, falhou ou atrasou, a saúde dos gateways e quais modelos precisam ser reprocessados depois de uma queda.</p>
+            <ul class="project__tags mono"><li>power bi rest api</li><li>fastapi</li><li>react</li></ul>
+          </div>
+        </article>
+        <article class="mini">
+          <div class="mini__visual viz-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="mini__body">
+            <span class="mini__num mono">MedCheck</span>
+            <h4>Central de checagem de medicação</h4>
+            <p>Mostra, por setor e paciente, os horários de medicação prescritos que ainda não foram checados no prontuário, com tempo de atraso, indicadores, histórico e trilha de auditoria.</p>
+            <ul class="project__tags mono"><li>fastapi</li><li>next.js</li><li>oracle · tasy</li></ul>
+          </div>
         </article>
       </div>
     </section>
@@ -366,6 +401,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

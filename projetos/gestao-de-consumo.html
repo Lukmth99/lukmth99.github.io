@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMC Gestão de Consumo — Consumo hospitalar, metas e desvios · Lucas Lopes</title>
+  <meta name="description" content="UMC Gestão de Consumo: plataforma web para acompanhar consumo de materiais, medicamentos e OPME, metas, notas fiscais e planos de ação, integrada ao Tasy. Projeto de Lucas Lopes.">
+  <meta property="og:title" content="UMC Gestão de Consumo">
+  <meta property="og:description" content="Consumo realizado, meta ajustada, projeção de fechamento e os setores que explicam o desvio.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111212'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23ffc93c'>LM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body class="case-page case-page--consumo">
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo" aria-label="Início">
+      <span class="logo-box">LM</span>
+      <span class="nav__path">~/lucas-lopes/projetos/gestao-de-consumo</span>
+    </a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="#ideia">ideia</a>
+      <a href="#telas">telas</a>
+      <a href="#regras">regras</a>
+      <a href="#engenharia">engenharia</a>
+      <a href="../index.html#projetos" class="nav__cta">← projetos</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO DO CASE -->
+    <section class="case-hero">
+      <div class="case-hero__inner case-hero__inner--wide">
+        <div class="case-hero__text">
+          <a href="../index.html#projetos" class="back mono anim-in" style="--d:0">← todos os projetos</a>
+          <span class="tag tag--lime mono anim-in" style="--d:1">P/02 · Hospital UMC · plataforma de gestão</span>
+          <h1 class="case-title anim-in" style="--d:2">Gestão de<br>Consumo<i>.</i></h1>
+          <p class="case-lead anim-in" style="--d:3">Onde o dinheiro do estoque vai parar.</p>
+          <p class="case-desc anim-in" style="--d:4">
+            Plataforma web para acompanhar o consumo de <strong>materiais, medicamentos e OPME</strong> por
+            estabelecimento e setor: realizado contra a meta, projeção de fechamento do mês, notas fiscais,
+            análise de desvios e planos de ação, com dados vindos do Tasy.
+          </p>
+          <dl class="case-meta mono anim-in" style="--d:5">
+            <div><dt>tipo</dt><dd>Plataforma web</dd></div>
+            <div><dt>papel</dt><dd>Produto, dados e desenvolvimento</dd></div>
+            <div><dt>stack</dt><dd>FastAPI · React · TypeScript</dd></div>
+            <div><dt>base</dt><dd><span class="dot"></span> 13 meses · 4 estabelecimentos</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-hero__screen anim-in" style="--d:3">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span>gestão de consumo · visão executiva</span></div>
+            <img src="../img/gestao-consumo/01-visao-executiva.jpg" alt="Visão executiva com consumo total, consumo por tipo, relação com a receita, projeção de fechamento e prioridades de gestão">
+          </div>
+          <span class="sticker sticker--lime case-sticker" data-drag>meta × realizado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEIA -->
+    <section id="ideia" class="section">
+      <div class="section__head">
+        <span class="tag mono">01 / a ideia</span>
+        <h2 data-split>Do lançamento<br>à decisão.</h2>
+      </div>
+      <div class="case-cols reveal-group">
+        <article class="case-card">
+          <span class="case-card__n mono">// problema</span>
+          <h3>Consumo sem contexto</h3>
+          <p>O consumo está nas movimentações de estoque, misturado com transferências, devoluções e
+             estornos. Sem uma regra única, cada relatório chegava a um número diferente, e ninguém
+             sabia dizer quais setores explicavam o desvio do mês.</p>
+        </article>
+        <article class="case-card case-card--lime">
+          <span class="case-card__n mono">// solução</span>
+          <h3>Uma plataforma de gestão</h3>
+          <p>Visão executiva para a diretoria, consumo por categoria, conta contábil, grupo e material,
+             metas com fluxo de aprovação, OPME, notas e abastecimento, análise de desvios e planos de
+             ação com acompanhamento.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__n mono">// princípio</span>
+          <h3>O backend calcula</h3>
+          <p>Todas as regras ficam no servidor, documentadas, e a interface só formata e exibe.
+             O mesmo número aparece na tela, no gráfico e na exportação, e o usuário só vê
+             o que o perfil dele permite.</p>
+        </article>
+      </div>
+
+      <ol class="flow mono reveal-group" aria-label="Caminho dos dados">
+        <li>Tasy</li><li>ingestão incremental</li><li>classificação</li><li>regras de consumo</li><li>API</li><li>painéis e metas</li>
+      </ol>
+    </section>
+
+    <!-- TELAS -->
+    <section id="telas" class="section section--wide">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="tag mono">02 / telas</span>
+          <h2 data-split>Por dentro<br>da plataforma.</h2>
+        </div>
+        <p class="note mono">← arraste para o lado · clique para ampliar</p>
+      </div>
+
+      <div class="gallery gallery--wide" tabindex="0" aria-label="Telas da Gestão de Consumo">
+        <figure class="shot" style="--k:0">
+          <button class="screen" data-zoom="../img/gestao-consumo/01-visao-executiva.jpg" aria-label="Ampliar visão executiva"><img src="../img/gestao-consumo/01-visao-executiva.jpg" alt="Visão executiva com consumo total contra a meta ajustada, consumo por tipo e projeção de fechamento" loading="lazy"></button>
+          <figcaption><span class="mono">01</span><b>Visão executiva</b>Consumo contra a meta ajustada, peso sobre a receita, projeção de fechamento e prioridades.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:1">
+          <button class="screen" data-zoom="../img/gestao-consumo/02-desvios.jpg" aria-label="Ampliar análise de desvios"><img src="../img/gestao-consumo/02-desvios.jpg" alt="Análise de desvios com o ranking de setores por contribuição em reais para o desvio" loading="lazy"></button>
+          <figcaption><span class="mono">02</span><b>Análise de desvios</b>Ranking dos setores que explicam o desvio em reais, com status e decomposição da variação.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:2">
+          <button class="screen" data-zoom="../img/gestao-consumo/03-metas.jpg" aria-label="Ampliar metas e orçamento"><img src="../img/gestao-consumo/03-metas.jpg" alt="Metas e orçamento com orçamento aprovado, meta ajustada, saldo e gráfico de consumo diário contra a meta" loading="lazy"></button>
+          <figcaption><span class="mono">03</span><b>Metas e orçamento</b>Orçamento aprovado, saldo, consumo diário colorido pelo status e a regra da meta explicada na tela.</figcaption>
+        </figure>
+      </div>
+      <p class="fineprint mono">telas do modo demonstrativo · valores fictícios, gerados para demonstração</p>
+    </section>
+
+    <!-- REGRAS -->
+    <section id="regras" class="section">
+      <div class="section__head">
+        <span class="tag mono">03 / regras</span>
+        <h2 data-split>O que conta<br>como consumo.</h2>
+        <p class="note">A parte difícil não é o gráfico, é a regra. Cada movimentação recebe uma classe, e só algumas entram na conta.</p>
+      </div>
+
+      <div class="engine">
+        <div class="terminal engine__code reveal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>services/facts.py</span></div>
+          <div class="terminal__body">
+<pre><span class="c">// efeito de cada classe no consumo</span>
+<span class="k">CONSUMO</span>            <span class="b">+ valor</span>
+<span class="k">DEVOLUÇÃO</span>          <span class="b">− valor</span>
+<span class="k">ESTORNO</span>            corrige o <span class="s">lançamento original</span>
+<span class="k">TRANSFERÊNCIA</span>      fora do consumo
+<span class="k">sem classe</span>         pendência de qualidade
+
+<span class="c">// total</span>
+<span class="k">consumo</span> = <span class="s">materiais</span> + <span class="s">medicamentos</span> + <span class="s">OPME</span></pre>
+          </div>
+        </div>
+
+        <ul class="engine__legend mono reveal-group">
+          <li><b>R$</b>valores em Decimal, arredondados só na exibição</li>
+          <li><b>corte</b>o dia corrente nunca entra como dia completo</li>
+          <li><b>comp</b>comparação com o período anterior equivalente</li>
+          <li><b>meta</b>ajustada pela produção ou por orçamento fixo</li>
+          <li><b>2×</b>sem dupla compensação: estorno de lançamento cancelado é neutralizado</li>
+        </ul>
+      </div>
+
+      <ul class="principles mono reveal-group">
+        <li>regra única</li>
+        <li>documentado</li>
+        <li>auditável</li>
+        <li>escopo por perfil</li>
+        <li>somente leitura</li>
+        <li>testado</li>
+      </ul>
+    </section>
+
+    <!-- ENGENHARIA -->
+    <section id="engenharia" class="section">
+      <div class="section__head">
+        <span class="tag mono">04 / engenharia</span>
+        <h2 data-split>Feita para<br>dado real.</h2>
+      </div>
+      <div class="eng reveal-group">
+        <article class="eng__card"><span class="sq sq--yellow"></span><h3>Ingestão incremental</h3><p>A carga inicial traz 13 meses do Tasy, cerca de 1,25 milhão de linhas agregadas. Depois, cada atualização reprocessa só o mês anterior e o atual, de forma idempotente.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Três barreiras contra escrita</h3><p>Só <code>SELECT</code> ou <code>WITH</code>, uma instrução por vez; transação somente leitura em cada conexão; e rollback ao devolver a conexão. Campos de paciente nem são lidos.</p></article>
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Permissão = ação + escopo</h3><p>Perfis de diretoria, controladoria, gestor, compras e administrador. O escopo (estabelecimento ou setor) é aplicado no backend em totais, gráficos, exportações e detalhes.</p></article>
+        <article class="eng__card"><span class="sq sq--pink"></span><h3>Governança de metas</h3><p>Metas com rascunho, envio, aprovação e histórico. Segregação de funções: quem escreveu uma versão da meta não pode aprová-la.</p></article>
+        <article class="eng__card"><span class="sq sq--yellow"></span><h3>Login corporativo</h3><p>Usuários da rede pelo AD via LDAPS, com certificado validado, e uma conta local de administração guardada só como hash, com bloqueio após tentativas erradas.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Qualidade</h3><p>Migrações com Alembic, testes com pytest no backend e Vitest no frontend, e um modo demonstrativo em banco separado, que gerou as telas desta página.</p></article>
+      </div>
+
+      <ul class="marquee-static mono reveal-group" aria-label="Tecnologias">
+        <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>Oracle</li><li>React</li><li>TypeScript</li>
+        <li>Vite</li><li>Tailwind CSS</li><li>Radix UI</li><li>Recharts</li><li>TanStack Query</li><li>Zod</li><li>pytest</li>
+      </ul>
+    </section>
+
+    <!-- PRÓXIMO -->
+    <section class="section">
+      <div class="case-next reveal">
+        <div>
+          <span class="tag tag--light mono">fim do case</span>
+          <h2 data-split>Curtiu<br>o projeto?</h2>
+        </div>
+        <div class="case-next__links">
+          <a href="command-center.html" class="btn btn--light">← anterior: Command Center</a>
+          <a href="jornada-do-paciente.html" class="btn btn--light">próximo: Jornada do Paciente →</a>
+          <a href="../index.html#contato" class="btn btn--lime">vamos conversar →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom zoom--wide" aria-label="Tela ampliada">
+    <button class="zoom__close mono" aria-label="Fechar">fechar ✕</button>
+    <img alt="">
+  </dialog>
+
+  <footer class="footer mono">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Lucas Lopes</span>
+      <span>Uberlândia/MG — Brasil</span>
+      <a href="#top">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=6"></script>
+</body>
+</html>
