@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lucas Matheus Lopes — Data Specialist</title>
   <meta name="description" content="Lucas Matheus Lopes — Especialista de Dados, Engenharia de Dados e Desenvolvimento de Software para a saúde. Uberlândia/MG.">
@@ -15,6 +16,20 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- BOOT LOADER -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__term mono">
+      <p><span class="prompt">$</span> ./portfolio --start</p>
+      <p class="l">carregando dados<span class="dots"></span></p>
+      <p class="l">conectando pipelines<span class="dots"></span></p>
+      <p class="l ok">[ ok ] bem-vindo!</p>
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
 
   <!-- NAV -->
   <header class="nav">
@@ -33,6 +48,7 @@
       <a href="#experiencia">experiência</a>
       <a href="#contato" class="nav__cta">contato →</a>
     </nav>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -46,31 +62,40 @@
         <span>v2026.12</span>
       </div>
 
-      <div class="hero__body">
-        <p class="hand">olá, meu nome é</p>
+      <div class="shapes" aria-hidden="true">
+        <svg class="shape shape--star" data-depth="30" viewBox="0 0 100 100"><path d="M50 0C50 35 65 50 100 50C65 50 50 65 50 100C50 65 35 50 0 50C35 50 50 35 50 0Z"/></svg>
+        <svg class="shape shape--circle" data-depth="-20" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg>
+        <svg class="shape shape--square" data-depth="45" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88"/></svg>
+        <svg class="shape shape--tri" data-depth="-35" viewBox="0 0 100 100"><path d="M50 6L94 90H6Z"/></svg>
+        <svg class="shape shape--steps" data-depth="25" viewBox="0 0 100 100"><path d="M100 0H66V33H33V66H0V100H100Z"/></svg>
+      </div>
 
-        <div class="frame frame--hero">
+      <div class="hero__body">
+        <p class="hand anim-in" style="--d:0">olá, meu nome é</p>
+
+        <div class="frame frame--hero anim-in" style="--d:1">
           <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-          <h1>Lucas Matheus<br>Lopes</h1>
-          <span class="sticker sticker--green">hoje @ Hospital UMC</span>
-          <span class="sticker sticker--yellow">sócio @ VitX</span>
+          <h1 id="name">Lucas Matheus<br>Lopes</h1>
+          <span class="sticker sticker--green" data-drag>hoje @ Hospital UMC</span>
+          <span class="sticker sticker--yellow" data-drag>sócio @ VitX</span>
         </div>
 
-        <p class="hero__role mono">
+        <p class="hero__role mono anim-in" style="--d:3">
           <span class="prompt">$</span> <span id="typed"></span><span class="caret">▍</span>
         </p>
 
-        <p class="hero__lead">
+        <p class="hero__lead anim-in" style="--d:4">
           Transformo problemas complexos em soluções de dados e software
           <mark>seguras</mark>, <mark>escaláveis</mark> e de <mark>alto impacto</mark> para a saúde.
         </p>
 
-        <div class="hero__actions">
+        <div class="hero__actions anim-in" style="--d:5">
           <a href="#projetos" class="btn btn--dark">ver projetos ↓</a>
           <a href="#contato" class="btn">vamos conversar</a>
         </div>
 
-        <p class="status mono"><span class="dot"></span> aberto a conexões, parcerias e novos desafios</p>
+        <p class="status mono anim-in" style="--d:6"><span class="dot"></span> aberto a conexões, parcerias e novos desafios</p>
+        <p class="hint mono anim-in" style="--d:7">↑ arraste os adesivos</p>
       </div>
     </section>
 
@@ -78,7 +103,7 @@
     <section id="sobre" class="section">
       <div class="section__head">
         <span class="tag mono">01 / sobre</span>
-        <h2>Dados, software<br>e saúde.</h2>
+        <h2 data-split>Dados, software<br>e saúde.</h2>
       </div>
 
       <div class="about">
@@ -115,7 +140,7 @@
         </div>
       </div>
 
-      <ul class="chips">
+      <ul class="chips reveal-group">
         <li class="chip chip--blue">Engenharia de Dados</li>
         <li class="chip chip--yellow">Business Intelligence</li>
         <li class="chip chip--pink">Integração Hospitalar</li>
@@ -123,48 +148,89 @@
       </ul>
     </section>
 
+    <!-- MARQUEE -->
+    <div class="marquee mono" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Python</span><i>✦</i><span>SQL</span><i>✦</i><span>Databricks</span><i>✦</i><span>Power BI</span><i>✦</i><span>FastAPI</span><i>✦</i><span>React</span><i>✦</i><span>Oracle</span><i>✦</i><span>Azure</span><i>✦</i><span>Tasy</span><i>✦</i><span>Visão Computacional</span><i>✦</i>
+        <span>Python</span><i>✦</i><span>SQL</span><i>✦</i><span>Databricks</span><i>✦</i><span>Power BI</span><i>✦</i><span>FastAPI</span><i>✦</i><span>React</span><i>✦</i><span>Oracle</span><i>✦</i><span>Azure</span><i>✦</i><span>Tasy</span><i>✦</i><span>Visão Computacional</span><i>✦</i>
+      </div>
+    </div>
+
     <!-- PROJETOS -->
     <section id="projetos" class="section">
       <div class="section__head">
         <span class="tag mono">02 / projetos</span>
-        <h2>Principais<br>projetos.</h2>
+        <h2 data-split>Principais<br>projetos.</h2>
         <p class="note">Soluções construídas no dia a dia do ambiente hospitalar.</p>
       </div>
 
       <div class="projects">
-        <article class="project project--blue reveal">
-          <div class="project__num mono">P/01</div>
-          <h3>Command Center</h3>
-          <p>Central de monitoramento com indicadores operacionais para apoiar a gestão e a tomada de decisão da diretoria.</p>
-          <ul class="project__tags mono"><li>dados</li><li>BI</li><li>indicadores</li></ul>
+        <article class="project project--blue" style="--i:0">
+          <div class="project__text">
+            <div class="project__num mono">P/01</div>
+            <h3>Command Center</h3>
+            <p>Central de monitoramento com indicadores operacionais para apoiar a gestão e a tomada de decisão da diretoria.</p>
+            <ul class="project__tags mono"><li>dados</li><li>BI</li><li>indicadores</li></ul>
+          </div>
+          <div class="project__visual viz-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <b class="mono">01</b>
+          </div>
         </article>
 
-        <article class="project project--dark reveal">
-          <div class="project__num mono">P/02</div>
-          <h3>UMC Gestão de Consumo</h3>
-          <p>Acompanhamento do consumo de materiais e insumos por setor, com visão de custos e desvios.</p>
-          <ul class="project__tags mono"><li>gestão</li><li>custos</li><li>analytics</li></ul>
+        <article class="project project--dark" style="--i:1">
+          <div class="project__text">
+            <div class="project__num mono">P/02</div>
+            <h3>UMC Gestão de Consumo</h3>
+            <p>Acompanhamento do consumo de materiais e insumos por setor, com visão de custos e desvios.</p>
+            <ul class="project__tags mono"><li>gestão</li><li>custos</li><li>analytics</li></ul>
+          </div>
+          <div class="project__visual viz-ring" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="arc" cx="50" cy="50" r="40"/></svg>
+            <b class="mono">02</b>
+          </div>
         </article>
 
-        <article class="project project--yellow reveal">
-          <div class="project__num mono">P/03</div>
-          <h3>Jornada do Paciente</h3>
-          <p>Visão de ponta a ponta do percurso do paciente no hospital para identificar gargalos e tempos de espera.</p>
-          <ul class="project__tags mono"><li>assistencial</li><li>integração</li><li>dados</li></ul>
+        <article class="project project--yellow" style="--i:2">
+          <div class="project__text">
+            <div class="project__num mono">P/03</div>
+            <h3>Jornada do Paciente</h3>
+            <p>Visão de ponta a ponta do percurso do paciente no hospital para identificar gargalos e tempos de espera.</p>
+            <ul class="project__tags mono"><li>assistencial</li><li>integração</li><li>dados</li></ul>
+          </div>
+          <div class="project__visual viz-path" aria-hidden="true">
+            <svg viewBox="0 0 200 100"><path d="M10 80 C 50 80, 50 20, 100 20 S 150 80, 190 30"/></svg>
+            <i></i><i></i><i></i><i></i>
+            <b class="mono">03</b>
+          </div>
         </article>
 
-        <article class="project project--pink reveal">
-          <div class="project__num mono">P/04</div>
-          <h3>Daily</h3>
-          <p>Acompanhamento diário de rotinas e indicadores da operação, em um só lugar.</p>
-          <ul class="project__tags mono"><li>produtividade</li><li>operação</li></ul>
+        <article class="project project--pink" style="--i:3">
+          <div class="project__text">
+            <div class="project__num mono">P/04</div>
+            <h3>Daily</h3>
+            <p>Acompanhamento diário de rotinas e indicadores da operação, em um só lugar.</p>
+            <ul class="project__tags mono"><li>produtividade</li><li>operação</li></ul>
+          </div>
+          <div class="project__visual viz-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <b class="mono">04</b>
+          </div>
         </article>
 
-        <article class="project project--green reveal">
-          <div class="project__num mono">P/05</div>
-          <h3>Sobra</h3>
-          <p>Solução para identificar e reduzir sobras e desperdícios na operação.</p>
-          <ul class="project__tags mono"><li>eficiência</li><li>automação</li></ul>
+        <article class="project project--green" style="--i:4">
+          <div class="project__text">
+            <div class="project__num mono">P/05</div>
+            <h3>Sobra</h3>
+            <p>Solução para identificar e reduzir sobras e desperdícios na operação.</p>
+            <ul class="project__tags mono"><li>eficiência</li><li>automação</li></ul>
+          </div>
+          <div class="project__visual viz-drop" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <b class="mono">05</b>
+          </div>
         </article>
       </div>
     </section>
@@ -195,7 +261,7 @@
     <section id="stack" class="section">
       <div class="section__head">
         <span class="tag mono">04 / stack</span>
-        <h2>Habilidades<br>técnicas.</h2>
+        <h2 data-split>Habilidades<br>técnicas.</h2>
       </div>
 
       <div class="stack">
@@ -238,10 +304,10 @@
     <section id="experiencia" class="section">
       <div class="section__head">
         <span class="tag mono">05 / experiência</span>
-        <h2>Onde eu<br>atuo.</h2>
+        <h2 data-split>Onde eu<br>atuo.</h2>
       </div>
 
-      <div class="timeline">
+      <div class="timeline" id="timeline">
         <article class="job reveal">
           <div class="job__when mono"><span class="dot"></span>2026 — atual</div>
           <div class="job__body">
@@ -276,7 +342,7 @@
       <div class="contact reveal">
         <div class="contact__text">
           <span class="tag tag--light mono">06 / contato</span>
-          <h2>Bora<br>conversar?</h2>
+          <h2 data-split>Bora<br>conversar?</h2>
           <p>Conexões profissionais, oportunidades de inovação, parcerias estratégicas ou um bom problema para resolver.</p>
         </div>
         <ul class="contact__links mono">
