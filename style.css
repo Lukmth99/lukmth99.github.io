@@ -12,7 +12,10 @@
   --sans: "Space Grotesk", system-ui, sans-serif;
   --pad: clamp(16px, 5vw, 96px);
   --max: 1280px;
+  /* seta preta com contorno branco (continua visível nos fundos escuros) */
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17.2l4.6-4.4 2.9 6.6 3.2-1.4-2.9-6.5h6.3z' fill='%23111212' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
 }
+html, a, button, .nav__toggle, .zoom__close { cursor: var(--arrow); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -51,7 +54,7 @@ ul { list-style: none; }
 .nav__links a { padding: 8px 12px; transition: background .2s, color .2s; }
 .nav__links a:hover { background: var(--ink); color: var(--paper); }
 .nav__cta { border: 1px solid var(--ink); }
-.nav__toggle { display: none; background: none; border: 0; width: 32px; height: 32px; cursor: pointer; position: relative; }
+.nav__toggle { display: none; background: none; border: 0; width: 32px; height: 32px; position: relative; }
 .nav__toggle span { position: absolute; left: 6px; right: 6px; height: 2px; background: var(--ink); transition: transform .25s; }
 .nav__toggle span:first-child { top: 11px; }
 .nav__toggle span:last-child { bottom: 11px; }
@@ -398,7 +401,7 @@ main { overflow-x: clip; } /* a faixa girada não pode criar rolagem horizontal 
 /* Cursor personalizado (só mouse) */
 .cursor { position: fixed; left: 0; top: 0; z-index: 999; width: 22px; height: 22px; border: 2px solid var(--ink); pointer-events: none; translate: -50% -50%; transition: width .25s, height .25s, background .25s, border-radius .25s, opacity .2s; display: grid; place-items: center; opacity: 0; mix-blend-mode: multiply; }
 .cursor__label { font-size: 10px; text-transform: uppercase; opacity: 0; transition: opacity .2s; }
-.cursor.on { opacity: 1; }
+.cursor.on.link, .cursor.on.drag { opacity: 1; }
 .cursor.link { width: 64px; height: 64px; background: var(--yellow); border-radius: 50%; }
 .cursor.link .cursor__label { opacity: 1; }
 .cursor.drag { width: 40px; height: 40px; background: var(--pink); }
@@ -566,7 +569,7 @@ main { overflow-x: clip; } /* a faixa girada não pode criar rolagem horizontal 
 .zoom { margin: auto; border: 2px solid var(--ink); background: var(--screen, var(--sobra)); padding: 0; max-height: 92vh; max-width: min(460px, 94vw); box-shadow: 12px 12px 0 var(--lime); }
 .zoom::backdrop { background: rgba(11,19,34,.82); backdrop-filter: blur(4px); }
 .zoom img { display: block; width: 100%; }
-.zoom__close { position: sticky; top: 0; float: right; margin: 10px; z-index: 1; padding: 8px 12px; background: var(--lime); border: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; cursor: pointer; }
+.zoom__close { position: sticky; top: 0; float: right; margin: 10px; z-index: 1; padding: 8px 12px; background: var(--lime); border: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
 .zoom[open] { animation: zoomIn .35s cubic-bezier(.2,.9,.25,1.2); }
 @keyframes zoomIn { from { opacity: 0; scale: .9; } }
 
