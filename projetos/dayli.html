@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayli — App iOS de organização pessoal · Lucas Lopes</title>
+  <meta name="description" content="Dayli: app iOS nativo de organização pessoal com rotina, agenda, tarefas, hábitos, metas e um assistente que organiza o dia. Projeto de Lucas Lopes.">
+  <meta property="og:title" content="Dayli — Sua vida, no seu ritmo.">
+  <meta property="og:description" content="App iOS nativo em Swift, SwiftUI e SwiftData. Agenda, tarefas, hábitos e um planejador que organiza o dia.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111212'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23ffc93c'>LM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body class="case-page case-page--dayli">
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo" aria-label="Início">
+      <span class="logo-box">LM</span>
+      <span class="nav__path">~/lucas-lopes/projetos/dayli</span>
+    </a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="#ideia">ideia</a>
+      <a href="#planejador">planejador</a>
+      <a href="#telas">telas</a>
+      <a href="#engenharia">engenharia</a>
+      <a href="#proximos">próximos passos</a>
+      <a href="../index.html#projetos" class="nav__cta">← projetos</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO DO CASE -->
+    <section class="case-hero">
+      <div class="case-hero__inner">
+        <div class="case-hero__text">
+          <a href="../index.html#projetos" class="back mono anim-in" style="--d:0">← todos os projetos</a>
+          <span class="tag tag--lime mono anim-in" style="--d:1">P/04 · app pessoal · iOS nativo</span>
+          <h1 class="case-title anim-in" style="--d:2">Dayli<i>.</i></h1>
+          <p class="case-lead anim-in" style="--d:3">Sua vida, no seu ritmo.</p>
+          <p class="case-desc anim-in" style="--d:4">
+            App iOS de organização pessoal que junta <strong>rotina, agenda, tarefas, hábitos e metas</strong>
+            numa única linha do tempo do dia. Um planejador encaixa as tarefas nos horários livres
+            respeitando pausas e descanso, e o assistente <strong>propõe</strong> mudanças, mas nunca
+            aplica nada sem a sua confirmação.
+          </p>
+          <dl class="case-meta mono anim-in" style="--d:5">
+            <div><dt>tipo</dt><dd>App iOS nativo</dd></div>
+            <div><dt>papel</dt><dd>Produto, arquitetura e desenvolvimento</dd></div>
+            <div><dt>stack</dt><dd>Swift · SwiftUI · SwiftData</dd></div>
+            <div><dt>status</dt><dd><span class="dot"></span> Rodando no iPhone · 89 testes no CI</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-hero__phones anim-in" style="--d:3" aria-hidden="true">
+          <div class="phone phone--back"><img src="../img/dayli/02-hoje.jpg" alt=""></div>
+          <div class="phone phone--front"><img src="../img/dayli/01-boas-vindas.jpg" alt=""></div>
+          <span class="sticker sticker--lime case-sticker" data-drag>organizar meu dia ✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEIA -->
+    <section id="ideia" class="section">
+      <div class="section__head">
+        <span class="tag mono">01 / a ideia</span>
+        <h2 data-split>Organizar<br>sem culpa.</h2>
+      </div>
+      <div class="case-cols reveal-group">
+        <article class="case-card">
+          <span class="case-card__n mono">// problema</span>
+          <h3>A vida em 5 apps</h3>
+          <p>Agenda num app, tarefas em outro, hábitos num terceiro. E a maioria dos apps de produtividade
+             só cobra mais: listas que crescem, notificações que acusam, nenhum espaço para pausa,
+             treino ou descanso.</p>
+        </article>
+        <article class="case-card case-card--lime">
+          <span class="case-card__n mono">// solução</span>
+          <h3>Um dia, uma linha do tempo</h3>
+          <p>O Dayli junta compromissos, tarefas, hábitos e eventos do Calendário do iPhone em um
+             cronograma só. O botão <strong>"Organizar meu dia"</strong> encaixa o que falta nos horários
+             livres, com respiro entre as atividades e um limite contra a sobrecarga.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__n mono">// princípio</span>
+          <h3>Ele propõe, você decide</h3>
+          <p>Toda sugestão aparece como prévia: dá para aprovar, rejeitar ou ajustar cada item.
+             Compromissos nunca são movidos sozinhos, e o app funciona 100% offline com um assistente
+             local baseado em regras.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLANEJADOR -->
+    <section id="planejador" class="section">
+      <div class="section__head">
+        <span class="tag mono">02 / o planejador</span>
+        <h2 data-split>Organizar<br>meu dia.</h2>
+        <p class="note">Um algoritmo determinístico e offline, isolado num pacote Swift só com regras de negócio e coberto por testes.</p>
+      </div>
+
+      <div class="engine">
+        <div class="terminal engine__code reveal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>DayliCore/DayPlanner.swift</span></div>
+          <div class="terminal__body">
+<pre><span class="c">// 1. tempo disponível</span>
+<span class="k">janela</span> = <span class="s">acordar</span> → <span class="s">dormir</span>
+<span class="k">livre</span>  = janela − <span class="s">ocupado</span> − <span class="s">respiro</span>
+
+<span class="c">// 2. o que entra primeiro</span>
+<span class="k">ordem</span> = <span class="s">atrasadas</span> › <span class="s">prazo hoje</span>
+        › <span class="s">prioridade</span> › <span class="s">duração</span>
+
+<span class="c">// 3. resultado</span>
+<span class="k">plano</span> = sugestões + <span class="s">não encaixados</span>
+<span class="b">→ prévia: aprovar · ajustar · rejeitar</span></pre>
+          </div>
+        </div>
+
+        <ul class="engine__legend mono reveal-group">
+          <li><b>01</b>compromissos nunca são movidos</li>
+          <li><b>02</b>tarefas de trabalho só no expediente</li>
+          <li><b>03</b>limite diário contra sobrecarga</li>
+          <li><b>04</b>respiro entre atividades</li>
+          <li><b>05</b>o que não coube vem com o motivo</li>
+          <li><b>06</b>fuso e horário de verão corretos</li>
+          <li><b>07</b>nada é aplicado sem aprovação</li>
+        </ul>
+      </div>
+
+      <p class="note mono" style="margin-top:48px">fluxo do assistente (dayli ai):</p>
+      <ol class="flow mono reveal-group">
+        <li>contexto mínimo</li>
+        <li>dados sensíveis removidos</li>
+        <li>proposta</li>
+        <li>validação estrita</li>
+        <li>prévia</li>
+        <li>sua confirmação</li>
+      </ol>
+    </section>
+
+    <!-- TELAS -->
+    <section id="telas" class="section section--wide">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="tag mono">03 / telas</span>
+          <h2 data-split>Por dentro<br>do app.</h2>
+        </div>
+        <p class="note mono">← arraste para o lado · passe o mouse para rolar a tela · clique para ampliar</p>
+      </div>
+
+      <div class="gallery" tabindex="0" aria-label="Telas do app Dayli">
+        <figure class="shot" style="--k:0">
+          <button class="screen" data-zoom="../img/dayli/01-boas-vindas.jpg" aria-label="Ampliar boas-vindas"><img src="../img/dayli/01-boas-vindas.jpg" alt="Tela de boas-vindas do Dayli: Sua vida, no seu ritmo" loading="lazy"></button>
+          <figcaption><span class="mono">01</span><b>Boas-vindas</b>Onboarding em 4 etapas: nome, áreas da vida, rotina e permissões só quando fazem sentido.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:1">
+          <button class="screen" data-zoom="../img/dayli/02-hoje.jpg" aria-label="Ampliar tela Hoje"><img src="../img/dayli/02-hoje.jpg" alt="Tela Hoje com panorama do dia e cronograma" loading="lazy"></button>
+          <figcaption><span class="mono">02</span><b>Hoje</b>Panorama do dia, próximo compromisso e o cronograma completo, com conclusão na própria tela.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:2">
+          <button class="screen" data-zoom="../img/dayli/03-agenda.jpg" aria-label="Ampliar agenda"><img src="../img/dayli/03-agenda.jpg" alt="Agenda semanal com horários e indicador de agora" loading="lazy"></button>
+          <figcaption><span class="mono">03</span><b>Agenda</b>Dia, semana e mês, com recorrência, alertas, conflitos e os eventos do Calendário do iPhone.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:3">
+          <button class="screen" data-zoom="../img/dayli/04-tarefas.jpg" aria-label="Ampliar tarefas"><img src="../img/dayli/04-tarefas.jpg" alt="Lista de tarefas com foco do dia e prioridades" loading="lazy"></button>
+          <figcaption><span class="mono">04</span><b>Tarefas</b>Foco do dia, prioridades, subtarefas, recorrência e reagendamento rápido.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:4">
+          <button class="screen" data-zoom="../img/dayli/05-habitos.jpg" aria-label="Ampliar hábitos"><img src="../img/dayli/05-habitos.jpg" alt="Hábitos com progresso semanal e sequências" loading="lazy"></button>
+          <figcaption><span class="mono">05</span><b>Hábitos</b>Metas diárias ou semanais, sequências que respeitam a programação e histórico de 12 semanas.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:5">
+          <button class="screen" data-zoom="../img/dayli/06-dayli-ai.jpg" aria-label="Ampliar Dayli AI"><img src="../img/dayli/06-dayli-ai.jpg" alt="Assistente Dayli AI propondo reorganização do dia" loading="lazy"></button>
+          <figcaption><span class="mono">06</span><b>Dayli AI</b>"Estou cansado, não vou conseguir tudo." O assistente propõe um plano e espera sua confirmação.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:6">
+          <button class="screen" data-zoom="../img/dayli/07-resumo.jpg" aria-label="Ampliar resumo semanal"><img src="../img/dayli/07-resumo.jpg" alt="Resumo semanal de equilíbrio entre áreas da vida" loading="lazy"></button>
+          <figcaption><span class="mono">07</span><b>Revisão semanal</b>Equilíbrio entre as áreas da vida, hábitos registrados e o planejamento da próxima semana.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:7">
+          <button class="screen" data-zoom="../img/dayli/08-widgets.jpg" aria-label="Ampliar widgets"><img src="../img/dayli/08-widgets.jpg" alt="Widgets da tela de início e da tela bloqueada" loading="lazy"></button>
+          <figcaption><span class="mono">08</span><b>Widgets</b>Tamanhos pequeno, médio e grande, mais a tela bloqueada, com opção de ocultar títulos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ENGENHARIA -->
+    <section id="engenharia" class="section">
+      <div class="section__head">
+        <span class="tag mono">04 / engenharia</span>
+        <h2 data-split>Nativo de<br>verdade.</h2>
+      </div>
+      <div class="eng reveal-group">
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Núcleo testável</h3><p>Regras de recorrência, planejador, conflitos, hábitos e metas num pacote Swift só com Foundation, sem UI nem banco, testado isoladamente.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>SwiftData versionado</h3><p>Esquema versionado com plano de migração, IDs estáveis e regras de exclusão pensadas: apagar uma categoria nunca apaga as tarefas.</p></article>
+        <article class="eng__card"><span class="sq sq--yellow"></span><h3>Integrado ao iOS</h3><p>Calendário do iPhone (EventKit), widgets (WidgetKit), Siri e Atalhos (App Intents), notificações locais e gráficos com Swift Charts.</p></article>
+        <article class="eng__card"><span class="sq sq--pink"></span><h3>IA com limites</h3><p>Ações tipadas num conjunto fechado, decodificação estrita, consentimento revogável e dados sensíveis removidos antes do envio. A chave da IA fica só no servidor.</p></article>
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Feito sem Mac</h3><p>Todo build e teste roda no GitHub Actions (macOS na nuvem): 89 testes entre unitários, integração e interface, e o app gerado para instalar no iPhone.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Backend gratuito</h3><p>Servidor da Dayli AI em Cloudflare Workers com Gemini, implantado automaticamente pelo CI, com troca de modelo quando um deles está sobrecarregado.</p></article>
+      </div>
+
+      <ul class="marquee-static mono reveal-group" aria-label="Tecnologias">
+        <li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>EventKit</li><li>WidgetKit</li><li>App Intents</li>
+        <li>Swift Charts</li><li>XCTest</li><li>XcodeGen</li><li>GitHub Actions</li><li>Cloudflare Workers</li><li>Gemini</li>
+      </ul>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS -->
+    <section id="proximos" class="section">
+      <div class="section__head">
+        <span class="tag mono">05 / status</span>
+        <h2 data-split>Onde<br>está.</h2>
+      </div>
+      <ol class="roadmap reveal-group">
+        <li class="done"><span class="mono">✓</span><b>App completo</b><small>hoje, agenda, tarefas, hábitos, metas, revisões e perfil</small><em class="mono">pronto</em></li>
+        <li class="done"><span class="mono">✓</span><b>CI no GitHub Actions</b><small>build e 89 testes passando</small><em class="mono">pronto</em></li>
+        <li class="done"><span class="mono">✓</span><b>Rodando no iPhone</b><small>instalado e funcionando no aparelho</small><em class="mono">pronto</em></li>
+        <li class="now"><span class="mono">→</span><b>Notificações e widgets interativos</b><small>concluir tarefa e registrar hábito sem abrir o app</small><em class="mono">próximo</em></li>
+        <li><span class="mono">·</span><b>Estudos e datas especiais</b><small>matérias, sessões de estudo e aniversários</small><em class="mono">planejado</em></li>
+        <li><span class="mono">·</span><b>Face ID e Live Activities</b><em class="mono">planejado</em></li>
+        <li><span class="mono">·</span><b>iPad e Apple Watch</b><em class="mono">planejado</em></li>
+      </ol>
+    </section>
+
+    <!-- PRÓXIMO -->
+    <section class="section">
+      <div class="case-next reveal">
+        <div>
+          <span class="tag tag--light mono">fim do case</span>
+          <h2 data-split>Curtiu<br>o projeto?</h2>
+        </div>
+        <div class="case-next__links">
+          <a href="sobra.html" class="btn btn--light">próximo: Sobra →</a>
+          <a href="../index.html#contato" class="btn btn--lime">vamos conversar →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom" aria-label="Tela ampliada">
+    <button class="zoom__close mono" aria-label="Fechar">fechar ✕</button>
+    <img alt="">
+  </dialog>
+
+  <footer class="footer mono">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Lucas Lopes</span>
+      <span>Uberlândia/MG — Brasil</span>
+      <a href="#top">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=5"></script>
+</body>
+</html>

@@ -450,7 +450,7 @@ body.ready #name .ch {
 
 .phone {
   --sobra: #0b1322;
-  position: relative; overflow: hidden; background: var(--sobra);
+  position: relative; overflow: hidden; background: var(--screen, var(--sobra));
   border: 6px solid var(--ink); border-radius: 26px; box-shadow: 6px 6px 0 var(--ink);
   aspect-ratio: 9 / 18.5;
 }
@@ -467,6 +467,7 @@ body.ready #name .ch {
 
 /* ============ Página de case ============ */
 .case-page { --lime: #c6f26a; --sobra: #0b1322; }
+.case-page--dayli { --lime: #dcc8f5; --sobra: #201c26; --screen: #fcf9f4; --glow: rgba(239,171,140,.22); }
 .tag--lime { background: var(--lime); color: var(--ink); }
 .btn--lime { background: var(--lime); color: var(--ink); }
 .sticker--lime { background: var(--lime); color: var(--ink); }
@@ -474,7 +475,7 @@ body.ready #name .ch {
 .case-hero {
   background: var(--sobra); color: #dbe2f8; border-bottom: 2px solid var(--ink); overflow: hidden;
   background-image:
-    radial-gradient(circle at 80% 30%, rgba(198,242,106,.16), transparent 45%),
+    radial-gradient(circle at 80% 30%, var(--glow, rgba(198,242,106,.16)), transparent 45%),
     linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
   background-size: auto, 80px 80px, 80px 80px;
@@ -547,7 +548,7 @@ body.ready #name .ch {
 .shot { flex: 0 0 clamp(220px, 22vw, 270px); scroll-snap-align: start; }
 .screen {
   display: block; width: 100%; padding: 0; cursor: zoom-in; position: relative; overflow: hidden;
-  aspect-ratio: 9 / 18.5; background: var(--sobra); border: 6px solid var(--ink); border-radius: 28px;
+  aspect-ratio: 9 / 18.5; background: var(--screen, var(--sobra)); border: 6px solid var(--ink); border-radius: 28px;
   box-shadow: 8px 8px 0 var(--ink); transition: transform .3s, box-shadow .3s;
 }
 .screen img { position: absolute; top: 0; left: 0; width: 100%; transform: translateY(0); transition: top 5s ease-in-out, transform 5s ease-in-out; user-select: none; }
@@ -561,7 +562,7 @@ body.ready #name .ch {
 .js .shot.in { opacity: 1; translate: 0 0; }
 .fineprint { font-size: 11px; color: var(--muted); text-transform: uppercase; }
 
-.zoom { margin: auto; border: 2px solid var(--ink); background: var(--sobra); padding: 0; max-height: 92vh; max-width: min(460px, 94vw); box-shadow: 12px 12px 0 var(--lime); }
+.zoom { margin: auto; border: 2px solid var(--ink); background: var(--screen, var(--sobra)); padding: 0; max-height: 92vh; max-width: min(460px, 94vw); box-shadow: 12px 12px 0 var(--lime); }
 .zoom::backdrop { background: rgba(11,19,34,.82); backdrop-filter: blur(4px); }
 .zoom img { display: block; width: 100%; }
 .zoom__close { position: sticky; top: 0; float: right; margin: 10px; z-index: 1; padding: 8px 12px; background: var(--lime); border: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; cursor: pointer; }
@@ -571,7 +572,7 @@ body.ready #name .ch {
 /* Engenharia */
 .eng { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .eng__card { background: var(--paper); border: 2px solid var(--ink); padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: background .2s; }
-.eng__card:hover { background: #f1f6e4; }
+.eng__card:hover { background: color-mix(in srgb, var(--lime) 22%, var(--paper)); }
 .eng__card h3 { font-size: 22px; letter-spacing: -.02em; }
 .eng__card p { font-size: 15px; color: #333; }
 .eng__card code { font-family: var(--mono); font-size: 13px; background: var(--ink); color: var(--lime); padding: 1px 6px; }
@@ -619,3 +620,11 @@ body.ready #name .ch {
   .roadmap li { grid-template-columns: 44px 1fr; }
   .roadmap em { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 6px; }
 }
+
+/* Fluxo em etapas (case) */
+.flow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; }
+.flow li { padding: 8px 14px; border: 2px solid var(--ink); background: var(--paper); font-size: 13px; text-transform: uppercase; }
+.flow li:not(:last-child)::after { content: "→"; margin-left: 12px; color: var(--muted); }
+.flow li:last-child { background: var(--lime); }
+.case-icon { width: 56px; height: 56px; border: 2px solid #000; border-radius: 14px; box-shadow: 4px 4px 0 var(--lime); }
+.phone--light { background: #fcf9f4; }
