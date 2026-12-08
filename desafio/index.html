@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desafio SQL — 8 níveis num hospital fictício · Lucas Lopes</title>
+  <meta name="description" content="Desafio SQL: resolva 8 níveis com SQL de verdade, direto no navegador, sobre o banco de um hospital fictício. Criado por Lucas Lopes.">
+  <meta property="og:title" content="Desafio SQL · Lucas Lopes">
+  <meta property="og:description" content="8 níveis, um hospital fictício e SQL de verdade rodando no navegador. Até onde você chega?">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=9">
+</head>
+<body class="case-page case-page--desafio">
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo" aria-label="Início">
+      <svg class="logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path class="logo__shadow" d="M9 8h8v17h14v8H9z"/><path class="logo__main" d="M5 4h8v17h14v8H5z"/></svg>
+      <span class="nav__path">~/lucas-lopes/desafio</span>
+    </a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="#jogar">jogar</a>
+      <a href="#regras">regras</a>
+      <a href="../index.html#projetos">projetos</a>
+      <a href="../index.html#contato" class="nav__cta">contato →</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <section class="case-hero">
+      <div class="case-hero__inner case-hero__inner--wide">
+        <div class="case-hero__text">
+          <a href="../index.html" class="back mono anim-in" style="--d:0">← voltar ao site</a>
+          <span class="tag tag--lime mono anim-in" style="--d:1">desafio · sql · 8 níveis</span>
+          <h1 class="case-title anim-in" style="--d:2">Desafio<br>SQL<i>.</i></h1>
+          <p class="case-lead anim-in" style="--d:3">Um hospital fictício. Até onde você chega?</p>
+          <p class="case-desc anim-in" style="--d:4">
+            O banco do <strong>Hospital Aurora</strong> roda inteiro no seu navegador. São 8 perguntas que
+            começam no <code>SELECT</code> e terminam em <strong>window functions</strong>, com as regras de negócio
+            de verdade que aparecem no dia a dia de dados na saúde.
+          </p>
+          <a href="#jogar" class="btn btn--lime anim-in" style="--d:5">começar ↓</a>
+        </div>
+
+        <div class="case-hero__screen anim-in" style="--d:3" aria-hidden="true">
+          <div class="terminal desafio-teaser">
+            <div class="terminal__bar"><i></i><i></i><i></i><span>hospital_aurora.db</span></div>
+<pre class="terminal__body"><span class="c">-- nível 08 · o pior dia</span>
+<span class="k">WITH</span> d <span class="k">AS</span> (
+  <span class="k">SELECT</span> setor_id, dia,
+         <span class="k">SUM</span>(<span class="k">CASE</span> classe ...) <span class="k">AS</span> liq
+  <span class="k">FROM</span> consumo
+  <span class="k">GROUP BY</span> setor_id, dia
+)
+<span class="k">SELECT</span> ... <span class="k">ROW_NUMBER</span>() <span class="k">OVER</span> (
+  <span class="k">PARTITION BY</span> setor_id
+  <span class="k">ORDER BY</span> liq <span class="k">DESC</span>) ...
+
+<span class="b">✓ correto!  8/8</span></pre>
+          </div>
+          <span class="sticker sticker--lime case-sticker" data-drag>roda no navegador</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="jogar" class="section desafio">
+      <aside class="desafio__lado">
+        <div class="desafio__placar">
+          <span class="mono">progresso</span>
+          <b id="placar">0/8</b>
+          <div class="desafio__barra"><span id="barra"></span></div>
+        </div>
+        <ol id="niveis" class="desafio__niveis"></ol>
+        <button id="recomecar" class="desafio__link mono">recomeçar do zero</button>
+      </aside>
+
+      <div class="desafio__centro">
+        <div class="desafio__enunciado">
+          <span id="n-num" class="mono desafio__tema"></span>
+          <h2 id="n-titulo"></h2>
+          <p id="n-texto"></p>
+          <p id="dica" class="desafio__dica mono" hidden></p>
+        </div>
+
+        <div class="terminal desafio__editor">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>consulta.sql · ctrl + enter executa</span></div>
+          <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sua consulta SQL"></textarea>
+        </div>
+
+        <div class="desafio__acoes">
+          <button id="rodar" class="btn btn--dark" disabled>executar ▸</button>
+          <button id="ver-dica" class="btn">dica</button>
+          <button id="ver-solucao" class="btn">ver solução</button>
+          <button id="limpar" class="desafio__link mono">restaurar o início</button>
+          <button id="proximo" class="btn btn--lime" hidden>próximo nível →</button>
+        </div>
+
+        <p id="carregando" class="mono desafio__carregando">carregando o banco do hospital…</p>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div id="saida" class="desafio__saida"></div>
+
+        <div id="fim" class="case-next desafio__fim" hidden>
+          <div>
+            <span class="tag tag--light mono">8/8 · desafio completo</span>
+            <h2>Manda bem<br>em SQL.</h2>
+            <p>Você passou por filtros, joins, regras de negócio e window functions. Bora trocar uma ideia?</p>
+          </div>
+          <div class="case-next__links">
+            <a href="mailto:lukmth2@gmail.com?subject=Desafio%20SQL%20completo" class="btn btn--lime">lukmth2@gmail.com ↗</a>
+            <a href="https://www.linkedin.com/in/lucas-matheus-lopes/" target="_blank" rel="noopener" class="btn btn--light">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="desafio__schema">
+        <span class="mono desafio__tema">tabelas · clique na coluna para inserir</span>
+        <div id="schema"></div>
+      </aside>
+    </section>
+
+    <section id="regras" class="section">
+      <div class="section__head">
+        <span class="tag mono">regras</span>
+        <h2 data-split>Como<br>funciona.</h2>
+      </div>
+      <div class="case-cols reveal-group">
+        <article class="case-card">
+          <span class="case-card__n mono">// o banco</span>
+          <h3>SQLite no navegador</h3>
+          <p>O banco é gerado aqui mesmo, com dados fictícios e sempre iguais. Cada consulta roda numa cópia nova:
+             pode testar à vontade, até um <code>DROP TABLE</code>, que nada se perde.</p>
+        </article>
+        <article class="case-card case-card--lime">
+          <span class="case-card__n mono">// a correção</span>
+          <h3>O resultado é o que conta</h3>
+          <p>A resposta é comparada com a de referência: mesmas colunas, mesmas linhas, mesmos valores.
+             O nome das colunas não importa e, quando a ordem não é pedida, também não.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__n mono">// o progresso</span>
+          <h3>Fica salvo aqui</h3>
+          <p>Os níveis resolvidos e os rascunhos ficam guardados só no seu navegador. Nada é enviado
+             para lugar nenhum.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Lucas Lopes</span>
+      <span>Uberlândia/MG — Brasil</span>
+      <a href="#top">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=6"></script>
+  <script src="desafio.js?v=1"></script>
+</body>
+</html>
