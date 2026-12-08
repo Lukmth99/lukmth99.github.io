@@ -45,10 +45,11 @@ ul { list-style: none; }
   border-bottom: 1px solid var(--ink);
 }
 .nav__logo { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; }
-.logo-box {
-  display: grid; place-items: center; width: 36px; height: 36px;
-  background: var(--ink); color: var(--yellow); font-weight: 700;
-}
+/* Logo: um L e a sua sombra dura (Lucas Lopes) */
+.logo { display: block; width: 36px; height: 36px; flex: none; overflow: visible; }
+.logo__shadow { fill: var(--yellow); stroke: var(--ink); stroke-width: 2; }
+.logo__main { fill: var(--ink); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.nav__logo:hover .logo__main { transform: translate(-2px, -2px); }
 .nav__path { color: var(--muted); }
 .nav__links { display: flex; gap: 4px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; }
 .nav__links a { padding: 8px 12px; transition: background .2s, color .2s; }
