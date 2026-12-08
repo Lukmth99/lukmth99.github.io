@@ -3,17 +3,20 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matc
 
 /* ---------- Relógio e ano ---------- */
 const clock = document.getElementById("clock");
-const tick = () => {
-  clock.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" });
-};
-tick();
-setInterval(tick, 1000);
-document.getElementById("year").textContent = new Date().getFullYear();
+if (clock) {
+  const tick = () => {
+    clock.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 /* ---------- Nome letra por letra ---------- */
 const name = document.getElementById("name");
 let c = 0;
-name.innerHTML = name.innerHTML
+if (name) name.innerHTML = name.innerHTML
   .split(/<br\s*\/?>/i)
   .map((line) =>
     `<span class="ln">${[...line.trim()]
@@ -46,7 +49,9 @@ document.querySelectorAll(".stack__card").forEach((card) =>
 /* ---------- Loader (uma vez por sessão) ---------- */
 const loader = document.querySelector(".loader");
 const start = () => document.body.classList.add("ready");
-if (reduceMotion || sessionStorage.getItem("booted")) {
+if (!loader) {
+  requestAnimationFrame(start);
+} else if (reduceMotion || sessionStorage.getItem("booted")) {
   loader.remove();
   requestAnimationFrame(start);
 } else {
@@ -63,7 +68,9 @@ if (reduceMotion || sessionStorage.getItem("booted")) {
 /* ---------- Digitação do cargo ---------- */
 const roles = ["Data Specialist", "Data Engineering", "Software Development", "Healthcare Technology"];
 const typed = document.getElementById("typed");
-if (reduceMotion) {
+if (!typed) {
+  // página sem digitação
+} else if (reduceMotion) {
   typed.textContent = roles.join(" | ");
 } else {
   let r = 0, i = 0, deleting = false;
@@ -85,7 +92,7 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15 });
 document
-  .querySelectorAll(".reveal, [data-split], .reveal-group, .stack__card, .job")
+  .querySelectorAll(".reveal, [data-split], .reveal-group, .stack__card, .job, .shot")
   .forEach((el) => io.observe(el));
 
 /* ---------- Scroll: progresso, régua, timeline, cards empilhados ---------- */
@@ -103,9 +110,11 @@ const onScroll = () => {
   if (!reduceMotion) {
     rulers.forEach((r) => r.style.setProperty("--rx", `${-y * 0.4}px`));
 
-    const tr = timeline.getBoundingClientRect();
-    const t = Math.min(1, Math.max(0, (innerHeight * 0.75 - tr.top) / tr.height));
-    timeline.style.setProperty("--t", t);
+    if (timeline) {
+      const tr = timeline.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * 0.75 - tr.top) / tr.height));
+      timeline.style.setProperty("--t", t);
+    }
 
     // cada card encolhe um pouco quando o próximo passa por cima
     projects.forEach((card, idx) => {
@@ -184,7 +193,7 @@ if (finePointer && !reduceMotion) {
 
 /* ---------- Menu mobile ---------- */
 const toggle = document.querySelector(".nav__toggle");
-toggle.addEventListener("click", () => {
+toggle?.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   toggle.setAttribute("aria-expanded", open);
 });
@@ -194,3 +203,38 @@ document.querySelectorAll(".nav__links a").forEach((a) =>
     toggle.setAttribute("aria-expanded", false);
   })
 );
+
+/* ---------- Galeria de telas: arrastar para rolar ---------- */
+document.querySelectorAll(".gallery").forEach((g) => {
+  let down = false, sx = 0, sl = 0, moved = false;
+  g.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    down = true; moved = false; sx = e.clientX; sl = g.scrollLeft;
+    g.classList.add("grabbing");
+  });
+  addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 4) moved = true;
+    g.scrollLeft = sl - dx;
+  });
+  addEventListener("pointerup", () => { down = false; g.classList.remove("grabbing"); });
+  g.addEventListener("click", (e) => { if (moved) e.preventDefault(); }, true);
+  g.addEventListener("dragstart", (e) => e.preventDefault());
+});
+
+/* ---------- Ampliar tela (lightbox) ---------- */
+const zoom = document.querySelector(".zoom");
+if (zoom) {
+  const zimg = zoom.querySelector("img");
+  document.querySelectorAll("[data-zoom]").forEach((b) =>
+    b.addEventListener("click", () => {
+      zimg.src = b.dataset.zoom;
+      zimg.alt = b.querySelector("img")?.alt || "";
+      zoom.showModal();
+      zoom.scrollTop = 0;
+    })
+  );
+  zoom.querySelector(".zoom__close").addEventListener("click", () => zoom.close());
+  zoom.addEventListener("click", (e) => { if (e.target === zoom) zoom.close(); });
+}

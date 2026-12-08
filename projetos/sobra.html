@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobra — App de inteligência financeira · Lucas Lopes</title>
+  <meta name="description" content="Sobra: app Android que calcula quanto você pode gastar hoje sem comprometer contas, faturas e reservas. Projeto de Lucas Lopes.">
+  <meta property="og:title" content="Sobra — App de inteligência financeira">
+  <meta property="og:description" content="Quanto você pode gastar hoje, sem surpresas. React Native + Supabase, offline-first.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111212'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23ffc93c'>LM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=4">
+</head>
+<body class="case-page">
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono">clique</span></div>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo" aria-label="Início">
+      <span class="logo-box">LM</span>
+      <span class="nav__path">~/lucas-lopes/projetos/sobra</span>
+    </a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="#ideia">ideia</a>
+      <a href="#motor">motor</a>
+      <a href="#telas">telas</a>
+      <a href="#engenharia">engenharia</a>
+      <a href="#roadmap">roadmap</a>
+      <a href="../index.html#projetos" class="nav__cta">← projetos</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO DO CASE -->
+    <section class="case-hero">
+      <div class="case-hero__inner">
+        <div class="case-hero__text">
+          <a href="../index.html#projetos" class="back mono anim-in" style="--d:0">← todos os projetos</a>
+          <span class="tag tag--lime mono anim-in" style="--d:1">P/05 · app pessoal · em desenvolvimento</span>
+          <h1 class="case-title anim-in" style="--d:2">Sobra<i>.</i></h1>
+          <p class="case-lead anim-in" style="--d:3">Seu dinheiro, sem surpresas.</p>
+          <p class="case-desc anim-in" style="--d:4">
+            App Android de inteligência financeira pessoal. Em vez de só mostrar o saldo,
+            ele responde a pergunta que importa no dia a dia:
+            <strong>quanto eu posso gastar hoje</strong> sem comprometer contas, faturas,
+            reservas e o que vem até o próximo salário.
+          </p>
+          <dl class="case-meta mono anim-in" style="--d:5">
+            <div><dt>tipo</dt><dd>App Android</dd></div>
+            <div><dt>papel</dt><dd>Produto, arquitetura e desenvolvimento</dd></div>
+            <div><dt>stack</dt><dd>React Native · Expo · TypeScript · Supabase</dd></div>
+            <div><dt>status</dt><dd><span class="dot"></span> Fase 3 de 8</dd></div>
+          </dl>
+        </div>
+
+        <div class="case-hero__phones anim-in" style="--d:3" aria-hidden="true">
+          <div class="phone phone--back"><img src="../img/sobra/02-inicio.jpg" alt=""></div>
+          <div class="phone phone--front"><img src="../img/sobra/01-boas-vindas.jpg" alt=""></div>
+          <span class="sticker sticker--lime case-sticker" data-drag>R$ 142,50 / dia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEIA -->
+    <section id="ideia" class="section">
+      <div class="section__head">
+        <span class="tag mono">01 / a ideia</span>
+        <h2 data-split>Saldo não é<br>dinheiro livre.</h2>
+      </div>
+      <div class="case-cols reveal-group">
+        <article class="case-card">
+          <span class="case-card__n mono">// problema</span>
+          <h3>O saldo engana</h3>
+          <p>O app do banco mostra R$ 2.450 na conta, mas não lembra que o aluguel vence amanhã,
+             que a fatura fecha na sexta e que ainda faltam 8 dias para o salário.
+             A pessoa gasta o que parece livre e descobre o aperto no fim do mês.</p>
+        </article>
+        <article class="case-card case-card--lime">
+          <span class="case-card__n mono">// solução</span>
+          <h3>Um número por dia</h3>
+          <p>O Sobra junta saldo, contas, faturas, parcelas e reservas e transforma tudo em um
+             <strong>limite diário</strong>: quanto dá para gastar hoje e ainda chegar ao próximo
+             recebimento no azul. O que não for gasto hoje volta para os próximos dias.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__n mono">// princípio</span>
+          <h3>O motor calcula, a IA explica</h3>
+          <p>Todos os números saem de um único cálculo determinístico e auditável.
+             A IA nunca inventa valores: ela só conversa sobre o resultado,
+             responde dúvidas e sugere ajustes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MOTOR -->
+    <section id="motor" class="section">
+      <div class="section__head">
+        <span class="tag mono">02 / o motor</span>
+        <h2 data-split>Pode gastar<br>hoje.</h2>
+        <p class="note">O coração do app é uma função pura, especificada antes de ser implementada. A mesma regra alimenta o painel, os simuladores e a IA.</p>
+      </div>
+
+      <div class="engine">
+        <div class="terminal engine__code reveal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>motor/psh-1.0.0.ts</span></div>
+          <div class="terminal__body">
+<pre><span class="c">// saldo livre até o próximo recebimento</span>
+<span class="k">F</span> = <span class="s">S₀</span> + <span class="s">Prev</span> − <span class="s">O</span> − <span class="s">Res</span> − <span class="s">M</span>
+
+<span class="c">// limite de hoje (arredonda para baixo)</span>
+<span class="k">L</span> = ⌊ <span class="k">F</span> ÷ <span class="s">H</span> ⌋
+
+<span class="c">// quanto ainda resta hoje</span>
+<span class="k">A</span> = <span class="k">L</span> − <span class="s">G</span>   <span class="b">→ R$ 142,50/dia</span></pre>
+          </div>
+        </div>
+
+        <ul class="engine__legend mono reveal-group">
+          <li><b>S₀</b>saldo das contas no início do dia</li>
+          <li><b>Prev</b>receitas previstas até o salário</li>
+          <li><b>O</b>contas e faturas que vencem no período</li>
+          <li><b>Res</b>reservas protegidas</li>
+          <li><b>M</b>margem de segurança</li>
+          <li><b>H</b>dias até o próximo recebimento</li>
+          <li><b>G</b>o que já foi gasto hoje</li>
+        </ul>
+      </div>
+
+      <ul class="principles mono reveal-group">
+        <li>função pura</li>
+        <li>centavos inteiros</li>
+        <li>determinístico</li>
+        <li>conservador</li>
+        <li>auditável</li>
+        <li>sem dupla contagem</li>
+      </ul>
+    </section>
+
+    <!-- TELAS -->
+    <section id="telas" class="section section--wide">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="tag mono">03 / telas</span>
+          <h2 data-split>Por dentro<br>do app.</h2>
+        </div>
+        <p class="note mono">← arraste para o lado · passe o mouse para rolar a tela · clique para ampliar</p>
+      </div>
+
+      <div class="gallery" tabindex="0" aria-label="Telas do app Sobra">
+        <figure class="shot" style="--k:0">
+          <button class="screen" data-zoom="../img/sobra/01-boas-vindas.jpg" aria-label="Ampliar tela de boas-vindas"><img src="../img/sobra/01-boas-vindas.jpg" alt="Tela de boas-vindas do Sobra mostrando R$ 142,80 disponíveis hoje" loading="lazy"></button>
+          <figcaption><span class="mono">01</span><b>Boas-vindas</b>A proposta em uma tela: um único número, o que dá para gastar hoje.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:1">
+          <button class="screen" data-zoom="../img/sobra/02-inicio.jpg" aria-label="Ampliar tela inicial"><img src="../img/sobra/02-inicio.jpg" alt="Painel inicial com limite diário, consumo da cota e próximas contas" loading="lazy"></button>
+          <figcaption><span class="mono">02</span><b>Início</b>Limite diário, consumo da cota, previsão de fechamento do ciclo e próximas contas.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:2">
+          <button class="screen" data-zoom="../img/sobra/03-sobra-ai.jpg" aria-label="Ampliar tela do Sobra AI"><img src="../img/sobra/03-sobra-ai.jpg" alt="Conversa com o Sobra AI avaliando se um gasto de R$ 180 cabe no dia" loading="lazy"></button>
+          <figcaption><span class="mono">03</span><b>Sobra AI</b>"Posso gastar R$ 180 hoje?" A IA responde com base no motor e simula o impacto.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:3">
+          <button class="screen" data-zoom="../img/sobra/04-simulador.jpg" aria-label="Ampliar simulador de cenários"><img src="../img/sobra/04-simulador.jpg" alt="Simulador de compra parcelada com impacto no limite diário e nas próximas faturas" loading="lazy"></button>
+          <figcaption><span class="mono">04</span><b>Simulador</b>Antes de parcelar, veja o efeito no limite diário e nas próximas 5 faturas.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:4">
+          <button class="screen" data-zoom="../img/sobra/05-calendario.jpg" aria-label="Ampliar calendário financeiro"><img src="../img/sobra/05-calendario.jpg" alt="Calendário financeiro com salários, contas e fechamentos de cartão" loading="lazy"></button>
+          <figcaption><span class="mono">05</span><b>Calendário</b>Entradas, boletos e fechamentos de cartão no mês, dia a dia.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:5">
+          <button class="screen" data-zoom="../img/sobra/06-insights.jpg" aria-label="Ampliar insights"><img src="../img/sobra/06-insights.jpg" alt="Insights com assinaturas sem uso e concentração de vencimentos" loading="lazy"></button>
+          <figcaption><span class="mono">06</span><b>Insights</b>Assinaturas esquecidas, vencimentos concentrados e oportunidades de economia.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:6">
+          <button class="screen" data-zoom="../img/sobra/07-emergencia.jpg" aria-label="Ampliar modo emergência"><img src="../img/sobra/07-emergencia.jpg" alt="Modo emergência com plano de recuperação de alguns dias" loading="lazy"></button>
+          <figcaption><span class="mono">07</span><b>Modo emergência</b>Quando o mês aperta, um plano de poucos dias para voltar ao azul.</figcaption>
+        </figure>
+        <figure class="shot" style="--k:7">
+          <button class="screen" data-zoom="../img/sobra/08-offline.jpg" aria-label="Ampliar modo offline"><img src="../img/sobra/08-offline.jpg" alt="Modo offline com fila de sincronização de lançamentos" loading="lazy"></button>
+          <figcaption><span class="mono">08</span><b>Offline</b>Funciona sem internet: lançamentos ficam na fila e sincronizam depois.</figcaption>
+        </figure>
+      </div>
+      <p class="fineprint mono">* Telas do protótipo de alta fidelidade (Google Stitch). Nomes e valores são ilustrativos.</p>
+    </section>
+
+    <!-- ENGENHARIA -->
+    <section id="engenharia" class="section">
+      <div class="section__head">
+        <span class="tag mono">04 / engenharia</span>
+        <h2 data-split>Feito para<br>dinheiro real.</h2>
+      </div>
+      <div class="eng reveal-group">
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Offline-first</h3><p>SQLite local como fonte primária, fila de operações idempotente e envio atômico. Conflitos são resolvidos campo a campo, com a decisão do usuário, nunca "a última gravação vence".</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Banco com RLS</h3><p>PostgreSQL no Supabase com Row Level Security em todas as tabelas e migrações versionadas, testadas contra um PostgreSQL real (PGlite).</p></article>
+        <article class="eng__card"><span class="sq sq--yellow"></span><h3>Centavos exatos</h3><p>O motor trabalha só com centavos inteiros e arredonda sempre a favor do usuário. Cada resultado traz componentes, premissas, alertas e a versão da regra.</p></article>
+        <article class="eng__card"><span class="sq sq--pink"></span><h3>Segurança</h3><p>Sessão guardada no Keystore, login com PKCE e deep link, bloqueio por biometria e chaves da IA apenas no servidor, via Edge Functions.</p></article>
+        <article class="eng__card"><span class="sq sq--green"></span><h3>Arquitetura em camadas</h3><p>Rotas com Expo Router, telas de apresentação pura, hooks com TanStack Query e o motor financeiro isolado, sem rede, relógio ou banco.</p></article>
+        <article class="eng__card"><span class="sq sq--blue"></span><h3>Qualidade</h3><p>TypeScript strict, ESLint, Prettier e Jest. Um único <code>npm run verify</code> roda tipos, lint, testes unitários e testes de banco.</p></article>
+      </div>
+
+      <ul class="marquee-static mono reveal-group" aria-label="Tecnologias">
+        <li>React Native</li><li>Expo</li><li>TypeScript</li><li>Expo Router</li><li>TanStack Query</li>
+        <li>Zustand</li><li>Zod</li><li>SQLite</li><li>Supabase</li><li>PostgreSQL</li><li>Edge Functions</li><li>Jest</li>
+      </ul>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="section">
+      <div class="section__head">
+        <span class="tag mono">05 / roadmap</span>
+        <h2 data-split>Fase por<br>fase.</h2>
+      </div>
+      <ol class="roadmap reveal-group">
+        <li class="done"><span class="mono">F1</span><b>Fundação</b><em class="mono">concluída</em></li>
+        <li class="done"><span class="mono">F2</span><b>Identidade</b><small>cadastro, login, biometria e onboarding</small><em class="mono">concluída</em></li>
+        <li class="done"><span class="mono">F3</span><b>Finanças</b><small>contas, cartões, lançamentos e sincronização offline</small><em class="mono">código pronto</em></li>
+        <li class="now"><span class="mono">F4</span><b>Motor financeiro</b><small>"Pode Gastar Hoje", especificação aprovada</small><em class="mono">próxima</em></li>
+        <li><span class="mono">F5</span><b>Planejamento</b><small>metas e simuladores</small><em class="mono">planejada</em></li>
+        <li><span class="mono">F6</span><b>Inteligência</b><small>Sobra AI e insights</small><em class="mono">planejada</em></li>
+        <li><span class="mono">F7</span><b>Premium</b><em class="mono">planejada</em></li>
+        <li><span class="mono">F8</span><b>Qualidade e publicação</b><small>LGPD, termos e Play Store</small><em class="mono">planejada</em></li>
+      </ol>
+    </section>
+
+    <!-- PRÓXIMO -->
+    <section class="section">
+      <div class="case-next reveal">
+        <div>
+          <span class="tag tag--light mono">fim do case</span>
+          <h2 data-split>Curtiu<br>o projeto?</h2>
+        </div>
+        <div class="case-next__links">
+          <a href="../index.html#projetos" class="btn btn--light">← ver outros projetos</a>
+          <a href="../index.html#contato" class="btn btn--lime">vamos conversar →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom" aria-label="Tela ampliada">
+    <button class="zoom__close mono" aria-label="Fechar">fechar ✕</button>
+    <img alt="">
+  </dialog>
+
+  <footer class="footer mono">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Lucas Lopes</span>
+      <span>Uberlândia/MG — Brasil</span>
+      <a href="#top">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=4"></script>
+</body>
+</html>
