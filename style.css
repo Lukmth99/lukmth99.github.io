@@ -736,15 +736,16 @@ main { overflow-x: clip; } /* a faixa girada não pode criar rolagem horizontal 
 
 .desafio__editor { transform: none; box-shadow: 8px 8px 0 var(--lime); }
 .desafio__editor textarea {
-  display: block; width: 100%; min-height: 200px; resize: vertical; border: 0; outline: none;
+  display: block; width: 100%; min-height: 200px; resize: none; border: 0; outline: none;
   background: transparent; color: #e8e8e8; caret-color: var(--lime);
-  font-family: var(--mono); font-size: 14px; line-height: 1.6; padding: 16px 20px; tab-size: 2; white-space: pre; overflow: auto;
+  font-family: var(--mono); font-size: 14px; line-height: 1.6; padding: 16px 20px; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden;
 }
 .desafio__editor:focus-within { box-shadow: 8px 8px 0 var(--blue); }
 .desafio__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .desafio__acoes .btn { padding: 10px 18px; font-size: 13px; }
 .desafio__acoes .btn:disabled { opacity: .45; pointer-events: none; }
 #proximo { margin-left: auto; }
+.desafio [hidden] { display: none !important; }
 .desafio__carregando { font-size: 12px; text-transform: uppercase; color: var(--muted); }
 .desafio__carregando::before { content: "▮ "; animation: blink 1s steps(1) infinite; }
 .desafio__carregando:empty, .desafio__carregando[hidden] { display: none; }
@@ -755,7 +756,11 @@ main { overflow-x: clip; } /* a faixa girada não pode criar rolagem horizontal 
 .feedback.ok { background: var(--lime); }
 .feedback.erro { background: #ffe1ea; }
 
-.sql-tabela { border: 2px solid var(--ink); background: #fff; max-height: 420px; overflow: auto; }
+.sql-tabela { border: 2px solid var(--ink); background: #fff; max-height: 420px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ink) #e6e5df; }
+.sql-tabela::-webkit-scrollbar, #schema::-webkit-scrollbar { width: 10px; height: 10px; }
+.sql-tabela::-webkit-scrollbar-track, #schema::-webkit-scrollbar-track { background: #e6e5df; }
+.sql-tabela::-webkit-scrollbar-thumb, #schema::-webkit-scrollbar-thumb { background: var(--ink); }
+.sql-tabela::-webkit-scrollbar-corner { background: #e6e5df; }
 .sql-tabela table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 13px; }
 .sql-tabela th { position: sticky; top: 0; background: var(--ink); color: var(--paper); text-align: left; font-weight: 500; padding: 7px 12px; white-space: nowrap; }
 .sql-tabela td { padding: 6px 12px; border-top: 1px solid #e6e5df; white-space: nowrap; }
@@ -766,7 +771,24 @@ main { overflow-x: clip; } /* a faixa girada não pode criar rolagem horizontal 
 .sql-erro { background: var(--ink); color: #ff8fab; padding: 14px 16px; font-size: 13px; border: 2px solid var(--ink); white-space: pre-wrap; }
 .sql-vazio { font-size: 13px; color: var(--muted); border: 2px dashed var(--ink); padding: 14px 16px; }
 
-.desafio__fim { margin-top: 12px; }
+.desafio__fim-sec { padding-top: 64px; }
+.desafio__fim p { margin-top: 14px; max-width: 52ch; color: #c3cbdc; }
+.desafio__fim--ok { box-shadow: 10px 10px 0 var(--pink); }
+.nivel.ajuda > span::after { content: " ◐"; color: #b8860b; }
+.nivel.on.ajuda > span::after { color: var(--yellow); }
+
+/* Confirmação no estilo do site */
+.aviso { margin: auto; max-width: min(460px, calc(100vw - 32px)); padding: 0; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 10px 10px 0 var(--lime); }
+.aviso::backdrop { background: rgba(17,18,18,.55); }
+.aviso[open] { animation: aviso-in .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes aviso-in { from { opacity: 0; transform: translateY(12px) rotate(-1deg); } }
+.aviso form { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; }
+.aviso .tag { background: var(--lime); }
+.aviso h3 { font-size: clamp(28px, 4vw, 36px); line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.aviso p { font-size: 16px; }
+.aviso__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; align-self: stretch; justify-content: flex-end; }
+.aviso__acoes .btn { padding: 10px 18px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .aviso[open] { animation: none; } }
 
 .desafio__schema details { border: 2px solid var(--ink); background: var(--paper); }
 .desafio__schema details + details { margin-top: -16px; border-top-width: 0; }
@@ -784,7 +806,7 @@ main { overflow-x: clip; } /* a faixa girada não pode criar rolagem horizontal 
 .desafio__schema li button:hover { text-decoration: underline; }
 .desafio__schema li button:focus-visible { outline: 2px solid var(--blue); }
 .desafio__schema li span { color: var(--muted); font-size: 11px; }
-#schema { display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 140px); overflow: auto; }
+#schema { display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 140px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
 
 @media (max-width: 1100px) {
   .desafio { grid-template-columns: 200px minmax(0, 1fr); }

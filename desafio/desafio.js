@@ -81,7 +81,8 @@ const NIVEIS = [
 
 const CHAVE = "desafio-sql-v1";
 const $ = (s) => document.querySelector(s);
-const estado = Object.assign({ atual: 0, feitos: [], rascunhos: {} }, JSON.parse(localStorage.getItem(CHAVE) || "{}"));
+// ajuda: níveis em que a solução foi aberta antes de serem resolvidos
+const estado = Object.assign({ atual: 0, feitos: [], ajuda: [], rascunhos: {} }, JSON.parse(localStorage.getItem(CHAVE) || "{}"));
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(estado));
 let esperados = [];
 let worker = null;
@@ -147,6 +148,12 @@ function corrigir(nivel, res, esp) {
 
 /* ---------- interface ---------- */
 const editor = $("#editor");
+// o editor cresce com o texto: sem barra de rolagem nem alça de redimensionar
+function ajustar() {
+  editor.style.height = "auto";
+  editor.style.height = editor.scrollHeight + 2 + "px";
+}
+addEventListener("resize", ajustar);
 function tabela(res) {
   if (!res.ok) return `<p class="sql-erro mono">${esc(res.erro)}</p>`;
   if (!res.columns.length) return `<p class="sql-vazio mono">comando executado, sem linhas para mostrar</p>`;
@@ -160,13 +167,95 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 function montarNiveis() {
   $("#niveis").innerHTML = NIVEIS.map(
-    (n, i) => `<li><button class="nivel ${i === estado.atual ? "on" : ""} ${estado.feitos.includes(i) ? "feito" : ""}" data-i="${i}">
-      <span class="mono">${String(i + 1).padStart(2, "0")}</span><b>${n.titulo}</b><small class="mono">${n.tema}</small></button></li>`
+    (n, i) => {
+      const feito = estado.feitos.includes(i), ajuda = feito && estado.ajuda.includes(i);
+      return `<li><button class="nivel ${i === estado.atual ? "on" : ""} ${feito ? "feito" : ""} ${ajuda ? "ajuda" : ""}" data-i="${i}"${ajuda ? ' title="resolvido com a solução aberta"' : ""}>
+      <span class="mono">${String(i + 1).padStart(2, "0")}</span><b>${n.titulo}</b><small class="mono">${ajuda ? "com ajuda" : n.tema}</small></button></li>`;
+    }
   ).join("");
   $("#placar").textContent = `${estado.feitos.length}/${NIVEIS.length}`;
   $("#barra").style.width = `${(estado.feitos.length / NIVEIS.length) * 100}%`;
   document.querySelectorAll(".nivel").forEach((b) => b.addEventListener("click", () => abrir(Number(b.dataset.i))));
+  montarFim();
 }
+
+/* ---------- bloco final: muda conforme o progresso ---------- */
+const nn = (i) => String(i + 1).padStart(2, "0");
+const CONTATO = `<a href="mailto:lukmth2@gmail.com?subject=Desafio%20SQL" class="btn btn--lime">lukmth2@gmail.com ↗</a>
+  <a href="https://www.linkedin.com/in/lucas-matheus-lopes/" target="_blank" rel="noopener" class="btn btn--light">LinkedIn ↗</a>`;
+function montarFim() {
+  const total = NIVEIS.length;
+  const feitos = estado.feitos.length;
+  const comAjuda = estado.feitos.filter((i) => estado.ajuda.includes(i));
+  const falta = NIVEIS.findIndex((_, i) => !estado.feitos.includes(i));
+  let tag, titulo, texto, links;
+
+  if (feitos === 0) {
+    tag = `0/${total} · ainda não começou`;
+    titulo = "Bora<br>começar?";
+    texto = "Nenhum nível resolvido ainda. O primeiro é só um SELECT e leva um minuto.";
+    links = `<button class="btn btn--lime" data-ir="0">começar pelo nível 01 ↑</button>`;
+  } else if (feitos < total) {
+    const resta = total - feitos;
+    tag = `${feitos}/${total} · em andamento`;
+    titulo = `Falta${resta > 1 ? "m" : ""}<br>${resta} ${resta > 1 ? "níveis" : "nível"}.`;
+    texto = `Você já resolveu ${feitos} de ${total}${comAjuda.length ? ` (${comAjuda.length} com a solução aberta)` : ""}. O progresso fica salvo neste navegador: dá para continuar de onde parou quando quiser.`;
+    links = `<button class="btn btn--lime" data-ir="${falta}">continuar no nível ${nn(falta)} ↑</button>`;
+  } else if (comAjuda.length) {
+    tag = `${total}/${total} · ${comAjuda.length} com ajuda`;
+    titulo = "Chegou<br>ao fim.";
+    texto = `Todos os níveis resolvidos, mas ${comAjuda.length === 1 ? "um deles" : comAjuda.length + " deles"} com a solução aberta (${comAjuda.map(nn).join(", ")}). Encara de novo sem ajuda?`;
+    links = `<button class="btn btn--lime" data-refazer>refazer sem ajuda ↑</button>`;
+  } else {
+    tag = `${total}/${total} · desafio completo`;
+    titulo = "Manda bem<br>em SQL.";
+    texto = "Você passou por filtros, joins, regras de negócio e window functions, sem olhar a solução. Bora trocar uma ideia?";
+    links = CONTATO;
+  }
+
+  $("#fim").classList.toggle("desafio__fim--ok", feitos === total && !comAjuda.length);
+  $("#fim-tag").textContent = tag;
+  $("#fim-titulo").innerHTML = titulo;
+  $("#fim-texto").textContent = texto;
+  $("#fim-links").innerHTML = links;
+  $("#fim-links [data-ir]")?.addEventListener("click", (e) => { abrir(Number(e.currentTarget.dataset.ir)); irParaJogo(); });
+  $("#fim-links [data-refazer]")?.addEventListener("click", refazerSemAjuda);
+}
+const irParaJogo = () => $("#jogar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+
+async function refazerSemAjuda() {
+  const lista = estado.feitos.filter((i) => estado.ajuda.includes(i));
+  const ok = await confirmar({
+    tag: "refazer sem ajuda",
+    titulo: "Sem colar dessa vez?",
+    texto: lista.length === 1
+      ? `O nível ${nn(lista[0])} volta a ficar em aberto e o rascunho dele é apagado. Os outros continuam resolvidos.`
+      : `Os níveis ${lista.map(nn).join(", ")} voltam a ficar em aberto e o rascunho deles é apagado. Os outros continuam resolvidos.`,
+    sim: "refazer", nao: "agora não",
+  });
+  if (!ok) return;
+  estado.feitos = estado.feitos.filter((i) => !lista.includes(i));
+  estado.ajuda = [];
+  lista.forEach((i) => delete estado.rascunhos[i]);
+  salvar();
+  abrir(lista[0]);
+  irParaJogo();
+}
+
+/* ---------- confirmação no estilo do site ---------- */
+function confirmar({ tag, titulo, texto, sim, nao }) {
+  const d = $("#aviso");
+  $("#aviso-tag").textContent = tag;
+  $("#aviso-titulo").textContent = titulo;
+  $("#aviso-texto").textContent = texto;
+  $("#aviso-sim").textContent = sim;
+  $("#aviso-nao").textContent = nao;
+  d.returnValue = "";
+  d.showModal();
+  $("#aviso-nao").focus();
+  return new Promise((ok) => d.addEventListener("close", () => ok(d.returnValue === "sim"), { once: true }));
+}
+$("#aviso").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 function abrir(i) {
   estado.atual = i;
@@ -177,10 +266,11 @@ function abrir(i) {
   $("#n-texto").innerHTML = n.texto;
   $("#dica").hidden = true;
   $("#dica").textContent = n.dica;
-  editor.value = estado.rascunhos[i] ?? n.inicial;
+  editor.value = estado.rascunhos[i] ?? n.inicial; ajustar();
   $("#saida").innerHTML = "";
   $("#feedback").className = "feedback";
-  $("#feedback").textContent = estado.feitos.includes(i) ? "✓ você já resolveu este nível" : "";
+  $("#feedback").textContent = !estado.feitos.includes(i) ? ""
+    : estado.ajuda.includes(i) ? "✓ você resolveu este nível com a solução aberta" : "✓ você já resolveu este nível";
   $("#proximo").hidden = !estado.feitos.includes(i) || i === NIVEIS.length - 1;
   montarNiveis();
 }
@@ -198,12 +288,12 @@ async function rodar() {
   const c = corrigir(NIVEIS[i], res, esperados[i]);
   const fb = $("#feedback");
   fb.className = "feedback " + (c.certo ? "ok" : "erro");
-  fb.textContent = (c.certo ? "✓ " : "✗ ") + c.msg;
+  const ajuda = c.certo && estado.ajuda.includes(i) && !estado.feitos.includes(i);
+  fb.textContent = (c.certo ? "✓ " : "✗ ") + c.msg + (ajuda ? " Como a solução foi aberta, conta como resolvido com ajuda." : "");
   if (c.certo && !estado.feitos.includes(i)) estado.feitos.push(i);
   salvar();
   montarNiveis();
   $("#proximo").hidden = !c.certo || i === NIVEIS.length - 1;
-  $("#fim").hidden = estado.feitos.length !== NIVEIS.length;
 }
 
 function montarSchema(schema) {
@@ -216,7 +306,7 @@ function montarSchema(schema) {
   document.querySelectorAll("[data-ins]").forEach((b) =>
     b.addEventListener("click", () => {
       const { selectionStart: s, selectionEnd: e, value: v } = editor;
-      editor.value = v.slice(0, s) + b.dataset.ins + v.slice(e);
+      editor.value = v.slice(0, s) + b.dataset.ins + v.slice(e); ajustar();
       editor.focus();
       editor.selectionStart = editor.selectionEnd = s + b.dataset.ins.length;
     })
@@ -228,30 +318,46 @@ editor.addEventListener("keydown", (e) => {
   if (e.key === "Tab") {
     e.preventDefault();
     const s = editor.selectionStart;
-    editor.value = editor.value.slice(0, s) + "  " + editor.value.slice(editor.selectionEnd);
+    editor.value = editor.value.slice(0, s) + "  " + editor.value.slice(editor.selectionEnd); ajustar();
     editor.selectionStart = editor.selectionEnd = s + 2;
   }
 });
-editor.addEventListener("input", () => { estado.rascunhos[estado.atual] = editor.value; salvar(); });
+editor.addEventListener("input", () => { estado.rascunhos[estado.atual] = editor.value; salvar(); ajustar(); });
 $("#rodar").addEventListener("click", rodar);
 $("#ver-dica").addEventListener("click", () => ($("#dica").hidden = !$("#dica").hidden));
-$("#ver-solucao").addEventListener("click", () => {
-  if (!confirm("Ver a solução deste nível? Ela vai substituir o que está no editor.")) return;
-  editor.value = NIVEIS[estado.atual].solucao.replace(/ (FROM|LEFT JOIN|JOIN|WHERE|GROUP BY|ORDER BY|SELECT s|\), r AS)/g, "\n$1");
+$("#ver-solucao").addEventListener("click", async () => {
+  const i = estado.atual;
+  const jaFeito = estado.feitos.includes(i);
+  const ok = await confirmar({
+    tag: `nível ${nn(i)} · solução`,
+    titulo: jaFeito ? "Comparar com a solução?" : "Vai olhar a resposta?",
+    texto: jaFeito
+      ? "Você já resolveu este nível, então nada muda no placar. A solução substitui o que está no editor."
+      : "A solução substitui o que está no editor, e o nível passa a contar como resolvido com ajuda. Que tal a dica antes?",
+    sim: "ver solução", nao: jaFeito ? "cancelar" : "vou tentar mais",
+  });
+  if (!ok) return;
+  if (!jaFeito && !estado.ajuda.includes(i)) estado.ajuda.push(i);
+  editor.value = NIVEIS[estado.atual].solucao.replace(/ (FROM|LEFT JOIN|JOIN|WHERE|GROUP BY|ORDER BY|SELECT s|\), r AS)/g, "\n$1"); ajustar();
   estado.rascunhos[estado.atual] = editor.value;
   salvar();
 });
 $("#limpar").addEventListener("click", () => {
-  editor.value = NIVEIS[estado.atual].inicial;
+  editor.value = NIVEIS[estado.atual].inicial; ajustar();
   delete estado.rascunhos[estado.atual];
   salvar();
 });
 $("#proximo").addEventListener("click", () => abrir(Math.min(estado.atual + 1, NIVEIS.length - 1)));
-$("#recomecar").addEventListener("click", () => {
-  if (!confirm("Apagar o progresso e recomeçar do nível 1?")) return;
+$("#recomecar").addEventListener("click", async () => {
+  const ok = await confirmar({
+    tag: "recomeçar",
+    titulo: "Apagar tudo?",
+    texto: "Os níveis resolvidos e os rascunhos deste navegador são apagados e você volta ao nível 01.",
+    sim: "apagar e recomeçar", nao: "cancelar",
+  });
+  if (!ok) return;
   localStorage.removeItem(CHAVE);
-  Object.assign(estado, { atual: 0, feitos: [], rascunhos: {} });
-  $("#fim").hidden = true;
+  Object.assign(estado, { atual: 0, feitos: [], ajuda: [], rascunhos: {} });
   abrir(0);
 });
 
@@ -260,7 +366,6 @@ iniciarWorker()
     montarSchema(schema);
     $("#carregando").hidden = true;
     $("#rodar").disabled = false;
-    $("#fim").hidden = estado.feitos.length !== NIVEIS.length;
   })
   .catch(() => {
     $("#carregando").textContent = "Não foi possível carregar o banco. Verifique a conexão e recarregue a página.";

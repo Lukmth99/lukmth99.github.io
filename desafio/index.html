@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=9">
+  <link rel="stylesheet" href="../style.css?v=11">
 </head>
 <body class="case-page case-page--desafio">
 
@@ -109,24 +109,23 @@
         <p id="carregando" class="mono desafio__carregando">carregando o banco do hospital…</p>
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
         <div id="saida" class="desafio__saida"></div>
-
-        <div id="fim" class="case-next desafio__fim" hidden>
-          <div>
-            <span class="tag tag--light mono">8/8 · desafio completo</span>
-            <h2>Manda bem<br>em SQL.</h2>
-            <p>Você passou por filtros, joins, regras de negócio e window functions. Bora trocar uma ideia?</p>
-          </div>
-          <div class="case-next__links">
-            <a href="mailto:lukmth2@gmail.com?subject=Desafio%20SQL%20completo" class="btn btn--lime">lukmth2@gmail.com ↗</a>
-            <a href="https://www.linkedin.com/in/lucas-matheus-lopes/" target="_blank" rel="noopener" class="btn btn--light">LinkedIn ↗</a>
-          </div>
-        </div>
       </div>
 
       <aside class="desafio__schema">
         <span class="mono desafio__tema">tabelas · clique na coluna para inserir</span>
         <div id="schema"></div>
       </aside>
+    </section>
+
+    <section class="section desafio__fim-sec">
+      <div id="fim" class="case-next desafio__fim">
+        <div>
+          <span id="fim-tag" class="tag tag--light mono">0/8</span>
+          <h2 id="fim-titulo">Bora<br>começar?</h2>
+          <p id="fim-texto"></p>
+        </div>
+        <div id="fim-links" class="case-next__links"></div>
+      </div>
     </section>
 
     <section id="regras" class="section">
@@ -166,7 +165,19 @@
     </div>
   </footer>
 
+  <dialog id="aviso" class="aviso" aria-labelledby="aviso-titulo">
+    <form method="dialog">
+      <span id="aviso-tag" class="tag mono"></span>
+      <h3 id="aviso-titulo"></h3>
+      <p id="aviso-texto"></p>
+      <div class="aviso__acoes">
+        <button value="nao" id="aviso-nao" class="btn"></button>
+        <button value="sim" id="aviso-sim" class="btn btn--dark"></button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="../script.js?v=6"></script>
-  <script src="desafio.js?v=1"></script>
+  <script src="desafio.js?v=3"></script>
 </body>
 </html>
